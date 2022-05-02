@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+
+package services.user;
+
+message IdReq {
+  uint32 id = 1;
+}
+
+message UserInfo {
+  uint32 id = 1;
+  string name = 2;
+  string updated_time = 3;
+}
+
+message UserList {
+  repeated UserInfo list = 1;
+}
+
+message ChangeUserMainPlatformReq {
+    uint32 uid = 1;
+    uint32 newPlatform = 2;
+}
+
+service UserService {
+    rpc GetUserByUid(IdReq) returns(UserInfo){};
+}
