@@ -3,25 +3,17 @@ syntax = "proto3";
 
 package services.user;
 
-message IdReq {
+message userReq {
   uint32 id = 1;
+  string code = 2;
 }
 
 message UserInfo {
   uint32 id = 1;
   string name = 2;
-  string updated_time = 3;
-}
-
-message UserList {
-  repeated UserInfo list = 1;
-}
-
-message ChangeUserMainPlatformReq {
-    uint32 uid = 1;
-    uint32 newPlatform = 2;
 }
 
 service UserService {
-    rpc GetUserByUid(IdReq) returns(UserInfo){};
+    rpc GetUserByUid(userReq) returns(UserInfo){};
+    rpc GetUserByCode(userReq) returns(UserInfo){};
 }
