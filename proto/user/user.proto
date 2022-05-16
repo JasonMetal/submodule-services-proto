@@ -16,6 +16,6 @@ message UserInfo {
 }
 
 service UserService {
-    rpc GetUserByUid(userReq) returns(UserInfo){};
-    rpc GetUserByCode(userReq) returns(UserInfo){};
+    rpc GetUserByUid(UserReq) returns(UserInfo){};
+    rpc GetUserByCode(UserReq) returns(UserInfo){};
 }
