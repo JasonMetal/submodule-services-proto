@@ -3,7 +3,7 @@ syntax = "proto3";
 
 package services.user;
 
-message userReq {
+message UserReq {
   uint32 id = 1;
   string code = 2;
 }
@@ -11,6 +11,8 @@ message userReq {
 message UserInfo {
   uint32 id = 1;
   string name = 2;
+  string mobile = 3;
+  string nickname = 4;
 }
 
 service UserService {
