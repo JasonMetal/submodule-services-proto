@@ -13,6 +13,7 @@ message UserInfo {
   string name = 2;
   string mobile = 3;
   string nickname = 4;
+  string avatar = 5;
 }
 
 service UserService {
