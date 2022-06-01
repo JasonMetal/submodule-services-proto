@@ -2,10 +2,12 @@ syntax = "proto3";
 
 
 package services.user;
+option go_package = "../pb-go/user/services.user"; // 指定生成go文件保存到当前包中
 
 message UserReq {
   uint32 id = 1;
   string code = 2;
+  string appid = 3;
 }
 
 message UserInfo {
