@@ -1,11 +1,9 @@
 syntax = "proto3";
-
-
 package services.user;
-
 message UserReq {
   uint32 id = 1;
   string code = 2;
+  string appid = 3;
 }
 
 message UserInfo {
