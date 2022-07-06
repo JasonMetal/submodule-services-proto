@@ -7,7 +7,7 @@ message UserReq {
 }
 
 message BrandTokenReq {
-  string BrandToken = 1;
+  string brand_token = 1;
   string source = 2;
   string module = 3;
 }
