@@ -1,0 +1,45 @@
+syntax = "proto3";
+package goods;
+
+option go_package = "./;goods";
+
+message GoodsReq {
+    string id = 1;
+}
+
+message GoodsResp {
+  uint32 id = 1;
+  string name = 2;
+  string image = 3;
+  string SpuCode = 4;
+  uint32 TopCategory = 6;
+  uint32 SubCategory = 7;
+  uint32 GoodsType = 8;
+  repeated GoodsSku Sku = 9;
+  repeated string Group = 10;
+  repeated Specs SpecsValue = 11;
+}
+
+message Specs {
+    repeated string name = 1;
+}
+
+message GoodsSku {
+    uint32 SkuId = 1;
+    string SkuCode = 2;
+    string SkuImage = 3;
+    float SalePrice = 4;
+    float MarketPrice = 5;
+    float CostPrice = 6;
+    int32 Stock = 7;
+    string ExternalSkuCode = 8;
+    repeated string Attr = 9;
+}
+
+message GoodsRespList {
+    repeated GoodsResp list = 1;
+}
+
+service GoodsService {
+    rpc GetGoodsByIds(GoodsReq) returns(GoodsRespList){};
+}
