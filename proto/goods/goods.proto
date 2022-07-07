@@ -3,10 +3,22 @@ package goods;
 
 option go_package = "./;goods";
 
+//多个商品id
 message GoodsReq {
     string id = 1;
 }
 
+//多个skuid
+message SkuReq {
+    string id = 1;
+}
+
+//商品分类
+message CategoryReq {
+    uint32 id = 1;
+}
+
+//商品数据
 message GoodsResp {
   uint32 id = 1;
   string name = 2;
@@ -36,10 +48,16 @@ message GoodsSku {
     repeated string Attr = 9;
 }
 
+//返回商品列表
 message GoodsRespList {
     repeated GoodsResp list = 1;
 }
 
 service GoodsService {
+    //按多个商品id获取商品列表
     rpc GetGoodsByIds(GoodsReq) returns(GoodsRespList){};
+    //按商品分类id获取商品列表
+    rpc GetGoodsByCategoryId(CategoryReq) returns(GoodsRespList){};
+    //按skuid获取商品数据
+    rpc GetGoodsBySkuIds(SkuReq) returns(GoodsRespList){};
 }
