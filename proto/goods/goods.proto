@@ -1,0 +1,63 @@
+syntax = "proto3";
+package goods;
+
+option go_package = "./;goods";
+
+//多个商品id
+message GoodsReq {
+    string id = 1;
+}
+
+//多个skuid
+message SkuReq {
+    string id = 1;
+}
+
+//商品分类
+message CategoryReq {
+    uint32 id = 1;
+}
+
+//商品数据
+message GoodsResp {
+  uint32 id = 1;
+  string name = 2;
+  string image = 3;
+  string SpuCode = 4;
+  uint32 TopCategory = 6;
+  uint32 SubCategory = 7;
+  uint32 GoodsType = 8;
+  repeated GoodsSku Sku = 9;
+  repeated string Group = 10;
+  repeated Specs SpecsValue = 11;
+}
+
+message Specs {
+    repeated string name = 1;
+}
+
+message GoodsSku {
+    uint32 SkuId = 1;
+    string SkuCode = 2;
+    string SkuImage = 3;
+    float SalePrice = 4;
+    float MarketPrice = 5;
+    float CostPrice = 6;
+    int32 Stock = 7;
+    string ExternalSkuCode = 8;
+    repeated string Attr = 9;
+}
+
+//返回商品列表
+message GoodsRespList {
+    repeated GoodsResp list = 1;
+}
+
+service GoodsService {
+    //按多个商品id获取商品列表
+    rpc GetGoodsByIds(GoodsReq) returns(GoodsRespList){};
+    //按商品分类id获取商品列表
+    rpc GetGoodsByCategoryId(CategoryReq) returns(GoodsRespList){};
+    //按skuid获取商品数据
+    rpc GetGoodsBySkuIds(SkuReq) returns(GoodsRespList){};
+}
