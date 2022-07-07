@@ -3,6 +3,8 @@ package goods;
 
 option go_package = "./;goods";
 
+message EmptyReq{}
+
 //多个商品id
 message GoodsReq {
     string id = 1;
@@ -53,6 +55,18 @@ message GoodsRespList {
     repeated GoodsResp list = 1;
 }
 
+message GoodsCategoryResp {
+    uint32 id = 1;
+    string name = 2;
+    string title = 3;
+}
+
+// 返回商品分类列表
+message GoodsCategoryRespList {
+    repeated GoodsCategoryResp list = 1;
+}
+
+
 service GoodsService {
     //按多个商品id获取商品列表
     rpc GetGoodsByIds(GoodsReq) returns(GoodsRespList){};
@@ -60,4 +74,7 @@ service GoodsService {
     rpc GetGoodsByCategoryId(CategoryReq) returns(GoodsRespList){};
     //按skuid获取商品数据
     rpc GetGoodsBySkuIds(SkuReq) returns(GoodsRespList){};
+
+    // 获取虚拟产品子分类列表
+    rpc GetGoodsCategoryListForVirtualProduct(EmptyReq) returns(GoodsCategoryRespList){};
 }
