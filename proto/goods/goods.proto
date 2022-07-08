@@ -8,16 +8,22 @@ message EmptyReq{}
 //多个商品id
 message GoodsReq {
     string id = 1;
+    uint32 page = 2;
+    uint32 limit = 3;
 }
 
 //多个skuid
 message SkuReq {
     string id = 1;
+    uint32 page = 2;
+    uint32 limit = 3;
 }
 
 //商品分类
 message CategoryReq {
     uint32 id = 1;
+    uint32 page = 2;
+    uint32 limit = 3;
 }
 
 //商品数据
@@ -53,6 +59,9 @@ message GoodsSku {
 //返回商品列表
 message GoodsRespList {
     repeated GoodsResp list = 1;
+    uint32 page = 2;
+    uint32 total = 3;
+    uint32 last_page = 4;
 }
 
 message GoodsCategoryResp {
