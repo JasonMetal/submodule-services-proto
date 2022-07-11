@@ -45,4 +45,5 @@ service FreezeService {
     rpc FreedGoods(FreedReq) returns (FreezeResp){}
 
     rpc GetStockBySkuId(GetSkuId) returns (StockResp){}
+    
 }
