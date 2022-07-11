@@ -54,6 +54,7 @@ message GoodsSku {
     int32 Stock = 7;
     string ExternalSkuCode = 8;
     repeated string Attr = 9;
+    uint32 Status =10;
 }
 
 //返回商品列表
