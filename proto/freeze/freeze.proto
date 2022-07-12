@@ -1,7 +1,7 @@
 syntax = "proto3";
-package goods;
+package freeze;
 
-option go_package = "./;goods";
+option go_package = "./;freeze";
 
 // 请求商品
 message FreezeGoods{
@@ -39,7 +39,7 @@ message StockResp {
 
 service FreezeService {
     // 请求冻结商品
-    rpc FreezeGoodsById(FreezeReq) returns (FreezeResp){}
+    rpc FreezeGoods(FreezeReq) returns (FreezeResp){}
 
     // 请求释放冻结商品：已购买/取消
     rpc FreedGoods(FreedReq) returns (FreezeResp){}
