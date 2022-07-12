@@ -6,6 +6,7 @@ message PrecreateReq {
   string OutTradeNo = 2;
   float TotalAmount = 3;
   string Subject = 4;
+  string NotifyUrl = 5;
 }
 
 message PrecreateResp {
