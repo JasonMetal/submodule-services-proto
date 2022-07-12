@@ -15,6 +15,21 @@ message PrecreateResp {
   string QrCode = 3;
 }
 
+message NativeReq {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  string Description = 3;
+  string NotifyUrl = 4;
+  float Amount = 5;
+}
+
+message NativeResp {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  string QrCode = 3;
+}
+
 service PayService {
   rpc Precreate(PrecreateReq) returns(PrecreateResp){}
+  rpc Native(NativeReq) returns(NativeResp){}
 }
