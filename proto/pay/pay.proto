@@ -1,0 +1,19 @@
+syntax = "proto3";
+package pay;
+
+message PrecreateReq {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  float TotalAmount = 3;
+  string Subject = 4;
+}
+
+message PrecreateResp {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  string QrCode = 3;
+}
+
+service PayService {
+  rpc Precreate(PrecreateReq) returns(PrecreateResp){}
+}
