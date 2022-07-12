@@ -150,29 +150,161 @@ func (m *PrecreateResp) GetQrCode() string {
 	return ""
 }
 
+type NativeReq struct {
+	Id                   uint64   `protobuf:"varint,1,opt,name=Id,proto3" json:"Id,omitempty"`
+	OutTradeNo           string   `protobuf:"bytes,2,opt,name=OutTradeNo,proto3" json:"OutTradeNo,omitempty"`
+	Description          string   `protobuf:"bytes,3,opt,name=Description,proto3" json:"Description,omitempty"`
+	NotifyUrl            string   `protobuf:"bytes,4,opt,name=NotifyUrl,proto3" json:"NotifyUrl,omitempty"`
+	Amount               float32  `protobuf:"fixed32,5,opt,name=Amount,proto3" json:"Amount,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *NativeReq) Reset()         { *m = NativeReq{} }
+func (m *NativeReq) String() string { return proto.CompactTextString(m) }
+func (*NativeReq) ProtoMessage()    {}
+func (*NativeReq) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0564d675d5c516e0, []int{2}
+}
+
+func (m *NativeReq) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_NativeReq.Unmarshal(m, b)
+}
+func (m *NativeReq) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_NativeReq.Marshal(b, m, deterministic)
+}
+func (m *NativeReq) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_NativeReq.Merge(m, src)
+}
+func (m *NativeReq) XXX_Size() int {
+	return xxx_messageInfo_NativeReq.Size(m)
+}
+func (m *NativeReq) XXX_DiscardUnknown() {
+	xxx_messageInfo_NativeReq.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_NativeReq proto.InternalMessageInfo
+
+func (m *NativeReq) GetId() uint64 {
+	if m != nil {
+		return m.Id
+	}
+	return 0
+}
+
+func (m *NativeReq) GetOutTradeNo() string {
+	if m != nil {
+		return m.OutTradeNo
+	}
+	return ""
+}
+
+func (m *NativeReq) GetDescription() string {
+	if m != nil {
+		return m.Description
+	}
+	return ""
+}
+
+func (m *NativeReq) GetNotifyUrl() string {
+	if m != nil {
+		return m.NotifyUrl
+	}
+	return ""
+}
+
+func (m *NativeReq) GetAmount() float32 {
+	if m != nil {
+		return m.Amount
+	}
+	return 0
+}
+
+type NativeResp struct {
+	Id                   uint64   `protobuf:"varint,1,opt,name=Id,proto3" json:"Id,omitempty"`
+	OutTradeNo           string   `protobuf:"bytes,2,opt,name=OutTradeNo,proto3" json:"OutTradeNo,omitempty"`
+	QrCode               string   `protobuf:"bytes,3,opt,name=QrCode,proto3" json:"QrCode,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *NativeResp) Reset()         { *m = NativeResp{} }
+func (m *NativeResp) String() string { return proto.CompactTextString(m) }
+func (*NativeResp) ProtoMessage()    {}
+func (*NativeResp) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0564d675d5c516e0, []int{3}
+}
+
+func (m *NativeResp) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_NativeResp.Unmarshal(m, b)
+}
+func (m *NativeResp) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_NativeResp.Marshal(b, m, deterministic)
+}
+func (m *NativeResp) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_NativeResp.Merge(m, src)
+}
+func (m *NativeResp) XXX_Size() int {
+	return xxx_messageInfo_NativeResp.Size(m)
+}
+func (m *NativeResp) XXX_DiscardUnknown() {
+	xxx_messageInfo_NativeResp.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_NativeResp proto.InternalMessageInfo
+
+func (m *NativeResp) GetId() uint64 {
+	if m != nil {
+		return m.Id
+	}
+	return 0
+}
+
+func (m *NativeResp) GetOutTradeNo() string {
+	if m != nil {
+		return m.OutTradeNo
+	}
+	return ""
+}
+
+func (m *NativeResp) GetQrCode() string {
+	if m != nil {
+		return m.QrCode
+	}
+	return ""
+}
+
 func init() {
 	proto.RegisterType((*PrecreateReq)(nil), "pay.PrecreateReq")
 	proto.RegisterType((*PrecreateResp)(nil), "pay.PrecreateResp")
+	proto.RegisterType((*NativeReq)(nil), "pay.NativeReq")
+	proto.RegisterType((*NativeResp)(nil), "pay.NativeResp")
 }
 
 func init() { proto.RegisterFile("pay.proto", fileDescriptor_0564d675d5c516e0) }
 
 var fileDescriptor_0564d675d5c516e0 = []byte{
-	// 223 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x94, 0x90, 0xcd, 0x4a, 0x03, 0x31,
-	0x14, 0x46, 0x4d, 0x5a, 0x2b, 0xb9, 0xfe, 0x80, 0x77, 0x21, 0x41, 0x44, 0xc2, 0xac, 0x66, 0xd5,
-	0x85, 0xfa, 0x02, 0xea, 0xaa, 0x9b, 0x5a, 0xd3, 0x8a, 0xeb, 0xcc, 0xe4, 0x0a, 0x23, 0xa3, 0x89,
-	0x99, 0x8c, 0x90, 0x37, 0xf1, 0x71, 0xc5, 0xe0, 0x4f, 0x70, 0xd7, 0xe5, 0x77, 0x42, 0xb8, 0x87,
-	0x03, 0xc2, 0x9b, 0x34, 0xf7, 0xc1, 0x45, 0x87, 0x13, 0x6f, 0x52, 0xf5, 0xc1, 0xe0, 0x60, 0x15,
-	0xa8, 0x0d, 0x64, 0x22, 0x69, 0x7a, 0xc3, 0x23, 0xe0, 0x0b, 0x2b, 0x99, 0x62, 0xf5, 0x54, 0xf3,
-	0x85, 0xc5, 0x73, 0x80, 0xbb, 0x31, 0x6e, 0x82, 0xb1, 0xb4, 0x74, 0x92, 0x2b, 0x56, 0x0b, 0x5d,
-	0x10, 0x54, 0xb0, 0xbf, 0x71, 0xd1, 0xf4, 0xd7, 0x2f, 0x6e, 0x7c, 0x8d, 0x72, 0xa2, 0x58, 0xcd,
-	0x75, 0x89, 0x50, 0xc2, 0xde, 0x7a, 0x6c, 0x9e, 0xa9, 0x8d, 0x72, 0x9a, 0xbf, 0xff, 0x4c, 0x3c,
-	0x03, 0xb1, 0x74, 0xb1, 0x7b, 0x4a, 0x0f, 0xa1, 0x97, 0xbb, 0xf9, 0xed, 0x0f, 0x54, 0x8f, 0x70,
-	0x58, 0x98, 0x0d, 0x7e, 0x6b, 0xb5, 0x13, 0x98, 0xdd, 0x87, 0x5b, 0x67, 0x29, 0x5b, 0x09, 0xfd,
-	0xbd, 0x2e, 0x6e, 0x00, 0x56, 0x26, 0xad, 0x29, 0xbc, 0x77, 0x2d, 0xe1, 0x15, 0x88, 0xdf, 0x33,
-	0x78, 0x3c, 0xff, 0xea, 0x53, 0x06, 0x39, 0xc5, 0xff, 0x68, 0xf0, 0xd5, 0x4e, 0x33, 0xcb, 0x0d,
-	0x2f, 0x3f, 0x03, 0x00, 0x00, 0xff, 0xff, 0x70, 0x16, 0x44, 0x1a, 0x50, 0x01, 0x00, 0x00,
+	// 288 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x92, 0xc1, 0x4a, 0xf3, 0x40,
+	0x14, 0x85, 0xff, 0x49, 0xd3, 0xfc, 0xcc, 0x55, 0x2b, 0xde, 0x85, 0x0c, 0x45, 0x24, 0x64, 0x15,
+	0x10, 0xba, 0x50, 0x5f, 0x40, 0x74, 0xd3, 0x4d, 0xac, 0x69, 0xc4, 0xf5, 0x34, 0xb9, 0x42, 0xa4,
+	0x76, 0xc6, 0xc9, 0xa4, 0x90, 0xe7, 0x70, 0xe3, 0xe3, 0x4a, 0xc6, 0xb4, 0xa6, 0xdd, 0x29, 0x2e,
+	0xcf, 0xb9, 0x33, 0xc3, 0x77, 0xce, 0x5c, 0xe0, 0x5a, 0x36, 0x13, 0x6d, 0x94, 0x55, 0x38, 0xd0,
+	0xb2, 0x89, 0x3e, 0x18, 0x1c, 0xce, 0x0c, 0xe5, 0x86, 0xa4, 0xa5, 0x94, 0xde, 0x70, 0x04, 0xde,
+	0xb4, 0x10, 0x2c, 0x64, 0xb1, 0x9f, 0x7a, 0xd3, 0x02, 0xcf, 0x01, 0xee, 0x6b, 0x9b, 0x19, 0x59,
+	0x50, 0xa2, 0x84, 0x17, 0xb2, 0x98, 0xa7, 0x3d, 0x07, 0x43, 0x38, 0xc8, 0x94, 0x95, 0xcb, 0x9b,
+	0x57, 0x55, 0xaf, 0xac, 0x18, 0x84, 0x2c, 0xf6, 0xd2, 0xbe, 0x85, 0x02, 0xfe, 0xcf, 0xeb, 0xc5,
+	0x0b, 0xe5, 0x56, 0xf8, 0xee, 0xfa, 0x46, 0xe2, 0x19, 0xf0, 0x44, 0xd9, 0xf2, 0xb9, 0x79, 0x34,
+	0x4b, 0x31, 0x74, 0xb3, 0x6f, 0x23, 0x7a, 0x82, 0xa3, 0x1e, 0x59, 0xa5, 0x7f, 0x8c, 0x76, 0x0a,
+	0xc1, 0x83, 0xb9, 0x55, 0x05, 0x39, 0x2a, 0x9e, 0x76, 0x2a, 0x7a, 0x67, 0xc0, 0x13, 0x69, 0xcb,
+	0xf5, 0x6f, 0x03, 0xdf, 0x51, 0x95, 0x9b, 0x52, 0xdb, 0x52, 0xad, 0xba, 0xa7, 0xfb, 0xd6, 0x6e,
+	0x2c, 0x7f, 0x2f, 0x56, 0x4b, 0xd5, 0x75, 0x35, 0x74, 0x5d, 0x75, 0x2a, 0xca, 0x00, 0x36, 0x50,
+	0x7f, 0x97, 0xf5, 0x52, 0x01, 0xcc, 0x64, 0x33, 0x27, 0xb3, 0x2e, 0x73, 0xc2, 0x6b, 0xe0, 0xdb,
+	0x4a, 0xf1, 0x64, 0xd2, 0xee, 0x42, 0xff, 0xf3, 0xc7, 0xb8, 0x6f, 0x55, 0x3a, 0xfa, 0x87, 0x17,
+	0x10, 0x7c, 0x91, 0xe1, 0xc8, 0xcd, 0xb7, 0xdd, 0x8d, 0x8f, 0x77, 0x74, 0x7b, 0x78, 0x11, 0xb8,
+	0xe5, 0xba, 0xfa, 0x0c, 0x00, 0x00, 0xff, 0xff, 0x75, 0xcb, 0x23, 0xb1, 0x69, 0x02, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -188,6 +320,7 @@ const _ = grpc.SupportPackageIsVersion4
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type PayServiceClient interface {
 	Precreate(ctx context.Context, in *PrecreateReq, opts ...grpc.CallOption) (*PrecreateResp, error)
+	Native(ctx context.Context, in *NativeReq, opts ...grpc.CallOption) (*NativeResp, error)
 }
 
 type payServiceClient struct {
@@ -207,9 +340,19 @@ func (c *payServiceClient) Precreate(ctx context.Context, in *PrecreateReq, opts
 	return out, nil
 }
 
+func (c *payServiceClient) Native(ctx context.Context, in *NativeReq, opts ...grpc.CallOption) (*NativeResp, error) {
+	out := new(NativeResp)
+	err := c.cc.Invoke(ctx, "/pay.PayService/Native", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PayServiceServer is the server API for PayService service.
 type PayServiceServer interface {
 	Precreate(context.Context, *PrecreateReq) (*PrecreateResp, error)
+	Native(context.Context, *NativeReq) (*NativeResp, error)
 }
 
 // UnimplementedPayServiceServer can be embedded to have forward compatible implementations.
@@ -218,6 +361,9 @@ type UnimplementedPayServiceServer struct {
 
 func (*UnimplementedPayServiceServer) Precreate(ctx context.Context, req *PrecreateReq) (*PrecreateResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Precreate not implemented")
+}
+func (*UnimplementedPayServiceServer) Native(ctx context.Context, req *NativeReq) (*NativeResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Native not implemented")
 }
 
 func RegisterPayServiceServer(s *grpc.Server, srv PayServiceServer) {
@@ -242,6 +388,24 @@ func _PayService_Precreate_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PayService_Native_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NativeReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PayServiceServer).Native(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/pay.PayService/Native",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PayServiceServer).Native(ctx, req.(*NativeReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _PayService_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "pay.PayService",
 	HandlerType: (*PayServiceServer)(nil),
@@ -249,6 +413,10 @@ var _PayService_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Precreate",
 			Handler:    _PayService_Precreate_Handler,
+		},
+		{
+			MethodName: "Native",
+			Handler:    _PayService_Native_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
