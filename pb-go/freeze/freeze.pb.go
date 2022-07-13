@@ -89,6 +89,7 @@ type FreezeReq struct {
 	XXX_sizecache        int32              `json:"-"`
 }
 
+
 func (m *FreezeReq) Reset()         { *m = FreezeReq{} }
 func (m *FreezeReq) String() string { return proto.CompactTextString(m) }
 func (*FreezeReq) ProtoMessage()    {}
