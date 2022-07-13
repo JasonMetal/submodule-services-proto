@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.26.0
 // 	protoc        v3.5.1
-// source: goods.proto
+// source: brand.proto
 
 package goods
 
@@ -833,30 +833,30 @@ func file_goods_proto_rawDescGZIP() []byte {
 
 var file_goods_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_goods_proto_goTypes = []interface{}{
-	(*EmptyReq)(nil),              // 0: goods.EmptyReq
-	(*GoodsReq)(nil),              // 1: goods.GoodsReq
-	(*SkuReq)(nil),                // 2: goods.SkuReq
-	(*CategoryReq)(nil),           // 3: goods.CategoryReq
-	(*GoodsResp)(nil),             // 4: goods.GoodsResp
-	(*Specs)(nil),                 // 5: goods.Specs
-	(*GoodsSku)(nil),              // 6: goods.GoodsSku
-	(*GoodsRespList)(nil),         // 7: goods.GoodsRespList
-	(*GoodsCategoryResp)(nil),     // 8: goods.GoodsCategoryResp
-	(*GoodsCategoryRespList)(nil), // 9: goods.GoodsCategoryRespList
+	(*EmptyReq)(nil),              // 0: brand.EmptyReq
+	(*GoodsReq)(nil),              // 1: brand.GoodsReq
+	(*SkuReq)(nil),                // 2: brand.SkuReq
+	(*CategoryReq)(nil),           // 3: brand.CategoryReq
+	(*GoodsResp)(nil),             // 4: brand.GoodsResp
+	(*Specs)(nil),                 // 5: brand.Specs
+	(*GoodsSku)(nil),              // 6: brand.GoodsSku
+	(*GoodsRespList)(nil),         // 7: brand.GoodsRespList
+	(*GoodsCategoryResp)(nil),     // 8: brand.GoodsCategoryResp
+	(*GoodsCategoryRespList)(nil), // 9: brand.GoodsCategoryRespList
 }
 var file_goods_proto_depIdxs = []int32{
-	6, // 0: goods.GoodsResp.Sku:type_name -> goods.GoodsSku
-	5, // 1: goods.GoodsResp.SpecsValue:type_name -> goods.Specs
-	4, // 2: goods.GoodsRespList.list:type_name -> goods.GoodsResp
-	8, // 3: goods.GoodsCategoryRespList.list:type_name -> goods.GoodsCategoryResp
-	1, // 4: goods.GoodsService.GetGoodsByIds:input_type -> goods.GoodsReq
-	3, // 5: goods.GoodsService.GetGoodsByCategoryId:input_type -> goods.CategoryReq
-	2, // 6: goods.GoodsService.GetGoodsBySkuIds:input_type -> goods.SkuReq
-	0, // 7: goods.GoodsService.GetGoodsCategoryListForVirtualProduct:input_type -> goods.EmptyReq
-	7, // 8: goods.GoodsService.GetGoodsByIds:output_type -> goods.GoodsRespList
-	7, // 9: goods.GoodsService.GetGoodsByCategoryId:output_type -> goods.GoodsRespList
-	7, // 10: goods.GoodsService.GetGoodsBySkuIds:output_type -> goods.GoodsRespList
-	9, // 11: goods.GoodsService.GetGoodsCategoryListForVirtualProduct:output_type -> goods.GoodsCategoryRespList
+	6, // 0: brand.GoodsResp.Sku:type_name -> brand.GoodsSku
+	5, // 1: brand.GoodsResp.SpecsValue:type_name -> brand.Specs
+	4, // 2: brand.GoodsRespList.list:type_name -> brand.GoodsResp
+	8, // 3: brand.GoodsCategoryRespList.list:type_name -> brand.GoodsCategoryResp
+	1, // 4: brand.GoodsService.GetGoodsByIds:input_type -> brand.GoodsReq
+	3, // 5: brand.GoodsService.GetGoodsByCategoryId:input_type -> brand.CategoryReq
+	2, // 6: brand.GoodsService.GetGoodsBySkuIds:input_type -> brand.SkuReq
+	0, // 7: brand.GoodsService.GetGoodsCategoryListForVirtualProduct:input_type -> brand.EmptyReq
+	7, // 8: brand.GoodsService.GetGoodsByIds:output_type -> brand.GoodsRespList
+	7, // 9: brand.GoodsService.GetGoodsByCategoryId:output_type -> brand.GoodsRespList
+	7, // 10: brand.GoodsService.GetGoodsBySkuIds:output_type -> brand.GoodsRespList
+	9, // 11: brand.GoodsService.GetGoodsCategoryListForVirtualProduct:output_type -> brand.GoodsCategoryRespList
 	8, // [8:12] is the sub-list for method output_type
 	4, // [4:8] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name
@@ -1043,7 +1043,7 @@ func NewGoodsServiceClient(cc grpc.ClientConnInterface) GoodsServiceClient {
 
 func (c *goodsServiceClient) GetGoodsByIds(ctx context.Context, in *GoodsReq, opts ...grpc.CallOption) (*GoodsRespList, error) {
 	out := new(GoodsRespList)
-	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetGoodsByIds", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/brand.GoodsService/GetGoodsByIds", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1052,7 +1052,7 @@ func (c *goodsServiceClient) GetGoodsByIds(ctx context.Context, in *GoodsReq, op
 
 func (c *goodsServiceClient) GetGoodsByCategoryId(ctx context.Context, in *CategoryReq, opts ...grpc.CallOption) (*GoodsRespList, error) {
 	out := new(GoodsRespList)
-	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetGoodsByCategoryId", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/brand.GoodsService/GetGoodsByCategoryId", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1061,7 +1061,7 @@ func (c *goodsServiceClient) GetGoodsByCategoryId(ctx context.Context, in *Categ
 
 func (c *goodsServiceClient) GetGoodsBySkuIds(ctx context.Context, in *SkuReq, opts ...grpc.CallOption) (*GoodsRespList, error) {
 	out := new(GoodsRespList)
-	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetGoodsBySkuIds", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/brand.GoodsService/GetGoodsBySkuIds", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1070,7 +1070,7 @@ func (c *goodsServiceClient) GetGoodsBySkuIds(ctx context.Context, in *SkuReq, o
 
 func (c *goodsServiceClient) GetGoodsCategoryListForVirtualProduct(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*GoodsCategoryRespList, error) {
 	out := new(GoodsCategoryRespList)
-	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetGoodsCategoryListForVirtualProduct", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/brand.GoodsService/GetGoodsCategoryListForVirtualProduct", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1120,7 +1120,7 @@ func _GoodsService_GetGoodsByIds_Handler(srv interface{}, ctx context.Context, d
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/goods.GoodsService/GetGoodsByIds",
+		FullMethod: "/brand.GoodsService/GetGoodsByIds",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GoodsServiceServer).GetGoodsByIds(ctx, req.(*GoodsReq))
@@ -1138,7 +1138,7 @@ func _GoodsService_GetGoodsByCategoryId_Handler(srv interface{}, ctx context.Con
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/goods.GoodsService/GetGoodsByCategoryId",
+		FullMethod: "/brand.GoodsService/GetGoodsByCategoryId",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GoodsServiceServer).GetGoodsByCategoryId(ctx, req.(*CategoryReq))
@@ -1156,7 +1156,7 @@ func _GoodsService_GetGoodsBySkuIds_Handler(srv interface{}, ctx context.Context
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/goods.GoodsService/GetGoodsBySkuIds",
+		FullMethod: "/brand.GoodsService/GetGoodsBySkuIds",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GoodsServiceServer).GetGoodsBySkuIds(ctx, req.(*SkuReq))
@@ -1174,7 +1174,7 @@ func _GoodsService_GetGoodsCategoryListForVirtualProduct_Handler(srv interface{}
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/goods.GoodsService/GetGoodsCategoryListForVirtualProduct",
+		FullMethod: "/brand.GoodsService/GetGoodsCategoryListForVirtualProduct",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(GoodsServiceServer).GetGoodsCategoryListForVirtualProduct(ctx, req.(*EmptyReq))
@@ -1183,7 +1183,7 @@ func _GoodsService_GetGoodsCategoryListForVirtualProduct_Handler(srv interface{}
 }
 
 var _GoodsService_serviceDesc = grpc.ServiceDesc{
-	ServiceName: "goods.GoodsService",
+	ServiceName: "brand.GoodsService",
 	HandlerType: (*GoodsServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -1204,5 +1204,5 @@ var _GoodsService_serviceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "goods.proto",
+	Metadata: "brand.proto",
 }

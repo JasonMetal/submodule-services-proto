@@ -1,0 +1,28 @@
+syntax = "proto3";
+package brand;
+
+option go_package = "./;brand";
+
+message EmptyReq{}
+
+//多个商品id
+message GoodsIdsReq {
+  string goodsIds = 1;
+}
+
+//多个skuIds
+message SkuIdsReq {
+  string skuIds = 1;
+}
+
+//返回结果
+message IsDelGoodsResp {
+  bool result = 1;
+}
+
+service GoodsService {
+  // 根据商品ids判断是否可以删除，true：可以，false：不可以
+  rpc isDelGoodsByIds(GoodsIdsReq) returns(IsDelGoodsResp){};
+  // 根据商品skuids判断是否可以删除，true：可以，false：不可以
+  rpc isDelGoodsBySkuIds(SkuIdsReq) returns(IsDelGoodsResp){};
+}
