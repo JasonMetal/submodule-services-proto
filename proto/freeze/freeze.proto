@@ -4,7 +4,7 @@ package freeze;
 option go_package = "./;freeze";
 
 // 请求商品
-message FreezeGoods{
+message FreezeGoodsInfo{
     uint32 goods_id = 1;
     uint32 sku_id = 2;
     int32 stock =3;
@@ -13,14 +13,14 @@ message FreezeGoods{
 // 冻结库存请求
 message  FreezeReq{
 	string req_no = 1;
-    repeated FreezeGoods goods_list = 2;
+    repeated FreezeGoodsInfo goods_list = 2;
 }
 
 // 释放请求
 message FreedReq {
     uint32 freed_type = 1;
     string serial_no =2;
-    repeated FreezeGoods goods_list = 3;
+    repeated FreezeGoodsInfo goods_list = 3;
 }
 
 // 请求反馈
