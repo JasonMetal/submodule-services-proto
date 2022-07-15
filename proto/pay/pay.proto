@@ -30,6 +30,6 @@ message NativeResp {
 }
 
 service PayService {
-  rpc Precreate(PrecreateReq) returns(PrecreateResp){}
-  rpc Native(NativeReq) returns(NativeResp){}
+  rpc AliPayPrecreate(PrecreateReq) returns(PrecreateResp){}
+  rpc WechatNative(NativeReq) returns(NativeResp){}
 }
