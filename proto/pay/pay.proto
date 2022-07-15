@@ -29,7 +29,19 @@ message NativeResp {
   string QrCode = 3;
 }
 
+message WechatDecryptReq {
+  string OriginalType = 1;
+  string Ciphertext = 2;
+  string Nonce = 3;
+  string AssociatedData = 4;
+}
+
+message WechatDecryptResp {
+  string Plaintext = 1;
+}
+
 service PayService {
   rpc AliPayPrecreate(PrecreateReq) returns(PrecreateResp){}
   rpc WechatNative(NativeReq) returns(NativeResp){}
+  rpc WechatDecryptAES256GCM(WechatDecryptReq) returns(WechatDecryptResp){}
 }
