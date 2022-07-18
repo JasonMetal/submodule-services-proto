@@ -40,8 +40,17 @@ message WechatDecryptResp {
   string Plaintext = 1;
 }
 
+message AlipaySignReq {
+  string NotifyData = 1;
+}
+
+message AlipaySignResp {
+  bool result = 1;
+}
+
 service PayService {
   rpc AliPayPrecreate(PrecreateReq) returns(PrecreateResp){}
   rpc WechatNative(NativeReq) returns(NativeResp){}
   rpc WechatDecryptAES256GCM(WechatDecryptReq) returns(WechatDecryptResp){}
+  rpc AliPayVerifySign(AlipaySignReq)returns(AlipaySignResp){}
 }
