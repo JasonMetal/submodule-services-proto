@@ -15,6 +15,42 @@ message PrecreateResp {
   string QrCode = 3;
 }
 
+message NativeReq {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  string Description = 3;
+  string NotifyUrl = 4;
+  float Amount = 5;
+}
+
+message NativeResp {
+  uint64 Id = 1;
+  string OutTradeNo = 2;
+  string QrCode = 3;
+}
+
+message WechatDecryptReq {
+  string OriginalType = 1;
+  string Ciphertext = 2;
+  string Nonce = 3;
+  string AssociatedData = 4;
+}
+
+message WechatDecryptResp {
+  string Plaintext = 1;
+}
+
+message AlipaySignReq {
+  string NotifyData = 1;
+}
+
+message AlipaySignResp {
+  bool result = 1;
+}
+
 service PayService {
-  rpc Precreate(PrecreateReq) returns(PrecreateResp){}
+  rpc AliPayPrecreate(PrecreateReq) returns(PrecreateResp){}
+  rpc WechatNative(NativeReq) returns(NativeResp){}
+  rpc WechatDecryptAES256GCM(WechatDecryptReq) returns(WechatDecryptResp){}
+  rpc AliPayVerifySign(AlipaySignReq)returns(AlipaySignResp){}
 }
