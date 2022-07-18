@@ -38,6 +38,7 @@ message GoodsResp {
   repeated GoodsSku Sku = 9;
   repeated string Group = 10;
   repeated Specs SpecsValue = 11;
+  uint32 Specs = 12;
 }
 
 message Specs {
