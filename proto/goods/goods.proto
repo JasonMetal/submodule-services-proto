@@ -39,6 +39,7 @@ message GoodsResp {
   repeated string Group = 10;
   repeated Specs SpecsValue = 11;
   uint32 Specs = 12;
+  uint32 Status = 13;
 }
 
 message Specs {
