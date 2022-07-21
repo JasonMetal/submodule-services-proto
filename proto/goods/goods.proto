@@ -17,6 +17,7 @@ message SkuReq {
     string id = 1;
     uint32 page = 2;
     uint32 limit = 3;
+    uint32 status = 4;
 }
 
 //商品分类
@@ -24,6 +25,7 @@ message CategoryReq {
     uint32 id = 1;
     uint32 page = 2;
     uint32 limit = 3;
+    uint32 status = 4;
 }
 
 //商品数据
