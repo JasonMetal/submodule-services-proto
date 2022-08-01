@@ -19,6 +19,7 @@ message UserInfo {
   string nickname = 4;
   string avatar = 5;
   uint32 status = 6;
+  string token = 7;
 }
 
 service UserService {
