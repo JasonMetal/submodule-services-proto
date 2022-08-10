@@ -15,6 +15,7 @@ message PrizeResp {
   string Image = 4;
   uint32 Number = 5;
   uint32 CashType = 6;
+  uint32 Type = 7;
 }
 
 //返回奖品列表
