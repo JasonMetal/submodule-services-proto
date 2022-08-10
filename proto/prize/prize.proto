@@ -1,0 +1,30 @@
+syntax = "proto3";
+package prize;
+
+option go_package = "./;prize";
+
+message PrizeReq {
+  uint64 Id = 1;
+}
+
+
+message PrizeResp {
+  uint64 Id = 1;
+  string Name = 2;
+  string Claim = 3;
+  string Image = 4;
+  uint32 Number = 5;
+  uint32 CashType = 6;
+}
+
+//返回奖品列表
+message PrizeRespList {
+    repeated PrizeResp list = 1;
+    uint32 page = 2;
+    uint32 total = 3;
+    uint32 last_page = 4;
+}
+
+service PrizeService {
+  rpc GetPrizeListById(PrizeReq) returns(PrizeRespList){}
+}
