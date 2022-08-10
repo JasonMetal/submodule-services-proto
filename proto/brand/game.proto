@@ -1,0 +1,82 @@
+syntax = "proto3";
+package brand;
+
+option go_package = "./;brand";
+
+message NoneReq{}
+
+// 游戏预览
+message GamePreviewReq {
+    uint32 TemplateId = 1;
+    uint32 GameType = 2;
+}
+
+// 游戏预览返回信息
+message GamePreviewResp {
+    string Name         = 1;
+	string PlayDesc     = 2;
+	string SceneDesc    = 3;
+	string TemplateData = 4;
+}
+
+// 游戏标签信息
+message GameTags{
+    uint32 Id = 1;
+    string Name = 2;
+    string Remark = 3;
+}
+
+message GameTagListResp {
+    repeated GameTags Tags = 1;
+}
+
+// 游戏模板列表请求
+message TemplateListReq {
+    uint32 Purpose = 1;
+    string Keyword = 2;
+    uint32 Page = 3;
+    uint32 Limit = 4;
+}
+
+// 游戏模板列表返回信息
+message TemplateListResp {
+    uint32 Id = 1;
+    repeated GameTags Tags = 2;
+    string Title = 3;
+    string Cover = 4;
+    string TryUrl = 5;
+    uint32 GameType = 6;
+    string PlayDesc = 7;
+    string SceneDesc = 8;
+}
+
+// 案例请求
+message CaseReq {
+    uint32 Type = 1;
+    uint32 Page = 2;
+    uint32 Limit = 3;
+}
+
+// 案例请求返回结果
+message CaseResp {
+    uint32 RoundId = 1;
+    string Name = 2;
+    string Image = 3;
+    string StartTime = 4;
+    string EndTime = 5;
+    repeated GameTagListResp Tags = 6;
+}
+
+service GameService {
+    // 获取预览信息
+    rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
+
+    // 获取标签
+    rpc GetHDTags(NoneReq) returns (GameTagListResp){}
+
+    // 获取模板列表
+    rpc GetTemplateList(TemplateListReq) returns (TemplateListResp){}
+
+    // 获取案例列表
+    rpc GetCaseList(CaseReq) returns (CaseResp){}
+}
