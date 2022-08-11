@@ -16,6 +16,7 @@ message PrizeResp {
   uint32 Number = 5;
   uint32 CashType = 6;
   uint32 Type = 7;
+  uint32 CouponType = 8;
 }
 
 //返回奖品列表
