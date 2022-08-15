@@ -73,6 +73,10 @@ message CaseResp {
     repeated GameTagListResp Tags = 6;
 }
 
+message CaseListResp {
+    repeated CaseResp Cases = 1;
+}
+
 service GameService {
     // 获取预览信息
     rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
@@ -84,5 +88,5 @@ service GameService {
     rpc GetTemplateList(TemplateListReq) returns (TemplateListResp){}
 
     // 获取案例列表
-    rpc GetCaseList(CaseReq) returns (CaseResp){}
+    rpc GetCaseList(CaseReq) returns (CaseListResp){}
 }
