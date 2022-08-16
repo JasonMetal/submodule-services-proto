@@ -17,6 +17,7 @@ message GamePreviewResp {
 	string PlayDesc     = 2;
 	string SceneDesc    = 3;
 	string TemplateData = 4;
+    string Thumb        = 5;
 }
 
 // 游戏标签信息
@@ -52,6 +53,7 @@ message TemplateListBaseResp {
 
 message TemplateListResp {
     repeated TemplateListBaseResp TemplateList = 1;
+    int64 Total = 2;
 }
 
 // 案例请求
@@ -75,6 +77,7 @@ message CaseResp {
 
 message CaseListResp {
     repeated CaseResp Cases = 1;
+    int64 Total = 2;
 }
 
 service GameService {
