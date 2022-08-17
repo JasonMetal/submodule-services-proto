@@ -49,7 +49,6 @@ message TemplateListBaseResp {
     uint32 GameType = 6;
     string PlayDesc = 7;
     string SceneDesc = 8;
-    uint32 GameId = 9;
 }
 
 message TemplateListResp {
