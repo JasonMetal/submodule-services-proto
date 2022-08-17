@@ -49,6 +49,7 @@ message TemplateListBaseResp {
     uint32 GameType = 6;
     string PlayDesc = 7;
     string SceneDesc = 8;
+    uint32 GameId = 9;
 }
 
 message TemplateListResp {
@@ -72,7 +73,9 @@ message CaseResp {
     string Image = 3;
     string StartTime = 4;
     string EndTime = 5;
-    repeated GameTagListResp Tags = 6;
+    uint32 GameId = 6;
+    uint32 GameType = 7;
+    repeated GameTags Tags = 8;
 }
 
 message CaseListResp {
