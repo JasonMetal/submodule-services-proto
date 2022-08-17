@@ -14,4 +14,5 @@ message UnionResp {
 
 service UnionService {
   rpc CreateUnion(UnionReq) returns(UnionResp){}
+  rpc TerminateUnion(UnionReq) returns(UnionResp){}
 }

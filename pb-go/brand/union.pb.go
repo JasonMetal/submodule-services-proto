@@ -135,12 +135,16 @@ var file_union_proto_rawDesc = []byte{
 	0x12, 0x18, 0x0a, 0x07, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28,
 	0x0d, 0x52, 0x07, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x22, 0x1b, 0x0a, 0x09, 0x55, 0x6e,
 	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x12, 0x0e, 0x0a, 0x02, 0x49, 0x64, 0x18, 0x01, 0x20,
-	0x01, 0x28, 0x08, 0x52, 0x02, 0x49, 0x64, 0x32, 0x42, 0x0a, 0x0c, 0x55, 0x6e, 0x69, 0x6f, 0x6e,
+	0x01, 0x28, 0x08, 0x52, 0x02, 0x49, 0x64, 0x32, 0x79, 0x0a, 0x0c, 0x55, 0x6e, 0x69, 0x6f, 0x6e,
 	0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x32, 0x0a, 0x0b, 0x43, 0x72, 0x65, 0x61, 0x74,
 	0x65, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x12, 0x0f, 0x2e, 0x62, 0x72, 0x61, 0x6e, 0x64, 0x2e, 0x55,
 	0x6e, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x1a, 0x10, 0x2e, 0x62, 0x72, 0x61, 0x6e, 0x64, 0x2e,
-	0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x22, 0x00, 0x42, 0x0a, 0x5a, 0x08, 0x2e,
-	0x2f, 0x3b, 0x62, 0x72, 0x61, 0x6e, 0x64, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x22, 0x00, 0x12, 0x35, 0x0a, 0x0e, 0x54,
+	0x65, 0x72, 0x6d, 0x69, 0x6e, 0x61, 0x74, 0x65, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x12, 0x0f, 0x2e,
+	0x62, 0x72, 0x61, 0x6e, 0x64, 0x2e, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x1a, 0x10,
+	0x2e, 0x62, 0x72, 0x61, 0x6e, 0x64, 0x2e, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70,
+	0x22, 0x00, 0x42, 0x0a, 0x5a, 0x08, 0x2e, 0x2f, 0x3b, 0x62, 0x72, 0x61, 0x6e, 0x64, 0x62, 0x06,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -162,9 +166,11 @@ var file_union_proto_goTypes = []interface{}{
 }
 var file_union_proto_depIdxs = []int32{
 	0, // 0: brand.UnionService.CreateUnion:input_type -> brand.UnionReq
-	1, // 1: brand.UnionService.CreateUnion:output_type -> brand.UnionResp
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	0, // 1: brand.UnionService.TerminateUnion:input_type -> brand.UnionReq
+	1, // 2: brand.UnionService.CreateUnion:output_type -> brand.UnionResp
+	1, // 3: brand.UnionService.TerminateUnion:output_type -> brand.UnionResp
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -234,6 +240,7 @@ const _ = grpc.SupportPackageIsVersion6
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type UnionServiceClient interface {
 	CreateUnion(ctx context.Context, in *UnionReq, opts ...grpc.CallOption) (*UnionResp, error)
+	TerminateUnion(ctx context.Context, in *UnionReq, opts ...grpc.CallOption) (*UnionResp, error)
 }
 
 type unionServiceClient struct {
@@ -253,9 +260,19 @@ func (c *unionServiceClient) CreateUnion(ctx context.Context, in *UnionReq, opts
 	return out, nil
 }
 
+func (c *unionServiceClient) TerminateUnion(ctx context.Context, in *UnionReq, opts ...grpc.CallOption) (*UnionResp, error) {
+	out := new(UnionResp)
+	err := c.cc.Invoke(ctx, "/brand.UnionService/TerminateUnion", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UnionServiceServer is the server API for UnionService service.
 type UnionServiceServer interface {
 	CreateUnion(context.Context, *UnionReq) (*UnionResp, error)
+	TerminateUnion(context.Context, *UnionReq) (*UnionResp, error)
 }
 
 // UnimplementedUnionServiceServer can be embedded to have forward compatible implementations.
@@ -264,6 +281,9 @@ type UnimplementedUnionServiceServer struct {
 
 func (*UnimplementedUnionServiceServer) CreateUnion(context.Context, *UnionReq) (*UnionResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateUnion not implemented")
+}
+func (*UnimplementedUnionServiceServer) TerminateUnion(context.Context, *UnionReq) (*UnionResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method TerminateUnion not implemented")
 }
 
 func RegisterUnionServiceServer(s *grpc.Server, srv UnionServiceServer) {
@@ -288,6 +308,24 @@ func _UnionService_CreateUnion_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UnionService_TerminateUnion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnionReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UnionServiceServer).TerminateUnion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/brand.UnionService/TerminateUnion",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UnionServiceServer).TerminateUnion(ctx, req.(*UnionReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _UnionService_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "brand.UnionService",
 	HandlerType: (*UnionServiceServer)(nil),
@@ -295,6 +333,10 @@ var _UnionService_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateUnion",
 			Handler:    _UnionService_CreateUnion_Handler,
+		},
+		{
+			MethodName: "TerminateUnion",
+			Handler:    _UnionService_TerminateUnion_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
