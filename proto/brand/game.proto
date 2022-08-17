@@ -97,5 +97,6 @@ service GameService {
     // 获取案例列表
     rpc GetCaseList(CaseListReq) returns (CaseListResp){}
     
+    // 获取单个活动案例
     rpc GetCaseByRoundId(GetCaseReq) returns(CaseResp){}
 }

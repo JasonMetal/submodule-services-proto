@@ -1159,6 +1159,7 @@ type GameServiceClient interface {
 	GetTemplateList(ctx context.Context, in *TemplateListReq, opts ...grpc.CallOption) (*TemplateListResp, error)
 	// 获取案例列表
 	GetCaseList(ctx context.Context, in *CaseListReq, opts ...grpc.CallOption) (*CaseListResp, error)
+	// 获取单个活动案例
 	GetCaseByRoundId(ctx context.Context, in *GetCaseReq, opts ...grpc.CallOption) (*CaseResp, error)
 }
 
@@ -1225,6 +1226,7 @@ type GameServiceServer interface {
 	GetTemplateList(context.Context, *TemplateListReq) (*TemplateListResp, error)
 	// 获取案例列表
 	GetCaseList(context.Context, *CaseListReq) (*CaseListResp, error)
+	// 获取单个活动案例
 	GetCaseByRoundId(context.Context, *GetCaseReq) (*CaseResp, error)
 }
 
