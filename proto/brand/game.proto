@@ -87,6 +87,19 @@ message GetCaseReq {
     uint32 RoundId = 1;
 }
 
+message RoundStatusIdReq {
+    string Id = 1;
+}
+
+message RoundStatusResp {
+    uint32 Id = 1;
+    uint32 Status = 2;
+}
+
+message RoundStatusListResp {
+    repeated RoundStatusResp list = 1;
+}
+
 service GameService {
     // 获取预览信息
     rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
@@ -102,4 +115,7 @@ service GameService {
     
     // 获取单个活动案例
     rpc GetCaseByRoundId(GetCaseReq) returns(CaseResp){}
+
+    // 获取活动发布状态
+    rpc GetRoundStatus(RoundStatusIdReq) returns(RoundStatusListResp) {}
 }
