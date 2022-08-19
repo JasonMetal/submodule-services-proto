@@ -24,7 +24,6 @@ message GamePreviewResp {
 message GameTags{
     uint32 Id = 1;
     string Name = 2;
-    string Remark = 3;
 }
 
 message GameTagListResp {
@@ -49,7 +48,6 @@ message TemplateListBaseResp {
     uint32 GameType = 6;
     string PlayDesc = 7;
     string SceneDesc = 8;
-    uint32 GameId = 9;
 }
 
 message TemplateListResp {
