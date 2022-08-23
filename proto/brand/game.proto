@@ -63,6 +63,9 @@ message CaseListReq {
     string SelectId = 3;
     uint32 Page = 4;
     uint32 Limit = 5;
+    string StartTime = 6;
+    string EndTime = 7;
+    uint32 IsUnion = 8;
 }
 
 // 案例请求返回结果
