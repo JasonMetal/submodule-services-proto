@@ -93,6 +93,7 @@ message RoundStatusIdReq {
 message RoundStatusResp {
     uint32 Id = 1;
     uint32 Status = 2;
+    string StartTime = 3;
 }
 
 message RoundStatusListResp {
