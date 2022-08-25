@@ -3,10 +3,9 @@ package brand;
 
 option go_package = "./;brand";
 
-message UnionReq {
-  uint32 Id = 1;
-  uint32 UnionRoundId = 2;
-  uint32 UnionId = 3;
+message CreateUnionReq {
+  repeated uint32 RoundIdArr = 1;
+  uint32 UnionId = 2;
 }
 
 message TerminateUnionReq {
