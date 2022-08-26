@@ -63,6 +63,9 @@ message CaseListReq {
     string SelectId = 3;
     uint32 Page = 4;
     uint32 Limit = 5;
+    string StartTime = 6;
+    string EndTime = 7;
+    uint32 IsUnion = 8;
 }
 
 // 案例请求返回结果
@@ -75,6 +78,9 @@ message CaseResp {
     uint32 GameId = 6;
     uint32 GameType = 7;
     repeated GameTags Tags = 8;
+    string PlayDesc = 9;
+    string SceneDesc = 10;
+    string PreviewUrl = 11;
 }
 
 message CaseListResp {

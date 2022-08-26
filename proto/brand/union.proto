@@ -3,9 +3,13 @@ package brand;
 
 option go_package = "./;brand";
 
-message UnionReq {
-  uint32 Id = 1;
+message CreateUnionReq {
+  repeated uint32 RoundIdArr = 1;
   uint32 UnionId = 2;
+}
+
+message TerminateUnionReq {
+  uint32 UnionId = 1;
 }
 
 message UnionResp {
@@ -13,6 +17,6 @@ message UnionResp {
 }
 
 service UnionService {
-  rpc CreateUnion(UnionReq) returns(UnionResp){}
-  rpc TerminateUnion(UnionReq) returns(UnionResp){}
+  rpc CreateUnion(CreateUnionReq) returns(UnionResp){}
+  rpc TerminateUnion(TerminateUnionReq) returns(UnionResp){}
 }
