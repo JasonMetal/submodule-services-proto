@@ -28,6 +28,47 @@ message PrizeRespList {
     uint32 last_page = 4;
 }
 
+// 同步异业奖品
+message SyncUnionPrize {
+  uint32 type = 1;
+  uint32 CouponType = 2;
+  string Name = 3;
+  string Img = 4;
+  string Claim = 5;
+  uint32 Level = 6;
+  uint32 Status = 7;
+  uint32 Number = 8;
+  string CashDesc = 9;
+  string CashMiniprogramAppid = 10;
+  string CashMiniprogramPath = 11;
+  string CashLink = 12;
+  uint32 CashType = 13;
+  string CashLocation = 14;
+  string CashAddress = 15;
+  uint32 CashStatus = 16;
+  string CashStart = 17;
+  string CashEnd = 18;
+  string CreateTime = 19;
+  string UpdateTime = 20;
+  string ServiceWechat = 21;
+  uint32 AllNumber = 22;
+  uint32 PrizeId = 23;
+  uint32 Strategy = 24;
+  uint32 UnionBrandId = 25;
+  uint32 UnionPrizeId = 26;
+  uint32 UnionId = 27;
+  uint32 BelongBrandId = 28;
+}
+
+message SyncUnionPrizeList {
+  repeated SyncUnionPrize list = 1;
+}
+
+message SyncUnionPrizeResp {
+  bool Res = 1;
+}
+
 service PrizeService {
   rpc GetPrizeListById(PrizeReq) returns(PrizeRespList){}
+  rpc SyncUnionPrize(SyncUnionPrizeList) returns(SyncUnionPrizeResp){}
 }
