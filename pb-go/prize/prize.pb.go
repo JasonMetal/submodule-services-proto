@@ -612,6 +612,155 @@ func (x *SyncUnionPrizeResp) GetRes() bool {
 	return false
 }
 
+type PrizeIdsReq struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Id []uint64 `protobuf:"varint,1,rep,packed,name=Id,proto3" json:"Id,omitempty"`
+}
+
+func (x *PrizeIdsReq) Reset() {
+	*x = PrizeIdsReq{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_prize_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *PrizeIdsReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrizeIdsReq) ProtoMessage() {}
+
+func (x *PrizeIdsReq) ProtoReflect() protoreflect.Message {
+	mi := &file_prize_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrizeIdsReq.ProtoReflect.Descriptor instead.
+func (*PrizeIdsReq) Descriptor() ([]byte, []int) {
+	return file_prize_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *PrizeIdsReq) GetId() []uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return nil
+}
+
+type PrizeBrand struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	PrizeId uint64 `protobuf:"varint,1,opt,name=PrizeId,proto3" json:"PrizeId,omitempty"`
+	Brandid uint64 `protobuf:"varint,2,opt,name=Brandid,proto3" json:"Brandid,omitempty"`
+}
+
+func (x *PrizeBrand) Reset() {
+	*x = PrizeBrand{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_prize_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *PrizeBrand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrizeBrand) ProtoMessage() {}
+
+func (x *PrizeBrand) ProtoReflect() protoreflect.Message {
+	mi := &file_prize_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrizeBrand.ProtoReflect.Descriptor instead.
+func (*PrizeBrand) Descriptor() ([]byte, []int) {
+	return file_prize_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *PrizeBrand) GetPrizeId() uint64 {
+	if x != nil {
+		return x.PrizeId
+	}
+	return 0
+}
+
+func (x *PrizeBrand) GetBrandid() uint64 {
+	if x != nil {
+		return x.Brandid
+	}
+	return 0
+}
+
+type PrizeBrandResp struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	List []*PrizeBrand `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
+}
+
+func (x *PrizeBrandResp) Reset() {
+	*x = PrizeBrandResp{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_prize_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *PrizeBrandResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrizeBrandResp) ProtoMessage() {}
+
+func (x *PrizeBrandResp) ProtoReflect() protoreflect.Message {
+	mi := &file_prize_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrizeBrandResp.ProtoReflect.Descriptor instead.
+func (*PrizeBrandResp) Descriptor() ([]byte, []int) {
+	return file_prize_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *PrizeBrandResp) GetList() []*PrizeBrand {
+	if x != nil {
+		return x.List
+	}
+	return nil
+}
+
 var File_prize_proto protoreflect.FileDescriptor
 
 var file_prize_proto_rawDesc = []byte{
@@ -700,18 +849,32 @@ var file_prize_proto_rawDesc = []byte{
 	0x65, 0x2e, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65,
 	0x52, 0x04, 0x6c, 0x69, 0x73, 0x74, 0x22, 0x26, 0x0a, 0x12, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e,
 	0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x52, 0x65, 0x73, 0x70, 0x12, 0x10, 0x0a, 0x03,
-	0x52, 0x65, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x03, 0x52, 0x65, 0x73, 0x32, 0x95,
-	0x01, 0x0a, 0x0c, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12,
-	0x3b, 0x0a, 0x10, 0x47, 0x65, 0x74, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x42,
-	0x79, 0x49, 0x64, 0x12, 0x0f, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69, 0x7a,
-	0x65, 0x52, 0x65, 0x71, 0x1a, 0x14, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69,
-	0x7a, 0x65, 0x52, 0x65, 0x73, 0x70, 0x4c, 0x69, 0x73, 0x74, 0x22, 0x00, 0x12, 0x48, 0x0a, 0x0e,
-	0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x12, 0x19,
-	0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e, 0x69, 0x6f, 0x6e,
-	0x50, 0x72, 0x69, 0x7a, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x70, 0x72, 0x69, 0x7a,
-	0x65, 0x2e, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65,
-	0x52, 0x65, 0x73, 0x70, 0x22, 0x00, 0x42, 0x0a, 0x5a, 0x08, 0x2e, 0x2f, 0x3b, 0x70, 0x72, 0x69,
-	0x7a, 0x65, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x52, 0x65, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x08, 0x52, 0x03, 0x52, 0x65, 0x73, 0x22, 0x1d,
+	0x0a, 0x0b, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x49, 0x64, 0x73, 0x52, 0x65, 0x71, 0x12, 0x0e, 0x0a,
+	0x02, 0x49, 0x64, 0x18, 0x01, 0x20, 0x03, 0x28, 0x04, 0x52, 0x02, 0x49, 0x64, 0x22, 0x40, 0x0a,
+	0x0a, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x42, 0x72, 0x61, 0x6e, 0x64, 0x12, 0x18, 0x0a, 0x07, 0x50,
+	0x72, 0x69, 0x7a, 0x65, 0x49, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x52, 0x07, 0x50, 0x72,
+	0x69, 0x7a, 0x65, 0x49, 0x64, 0x12, 0x18, 0x0a, 0x07, 0x42, 0x72, 0x61, 0x6e, 0x64, 0x69, 0x64,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x04, 0x52, 0x07, 0x42, 0x72, 0x61, 0x6e, 0x64, 0x69, 0x64, 0x22,
+	0x37, 0x0a, 0x0e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x42, 0x72, 0x61, 0x6e, 0x64, 0x52, 0x65, 0x73,
+	0x70, 0x12, 0x25, 0x0a, 0x04, 0x6c, 0x69, 0x73, 0x74, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32,
+	0x11, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x42, 0x72, 0x61,
+	0x6e, 0x64, 0x52, 0x04, 0x6c, 0x69, 0x73, 0x74, 0x32, 0xd8, 0x01, 0x0a, 0x0c, 0x50, 0x72, 0x69,
+	0x7a, 0x65, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x3b, 0x0a, 0x10, 0x47, 0x65, 0x74,
+	0x50, 0x72, 0x69, 0x7a, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x42, 0x79, 0x49, 0x64, 0x12, 0x0f, 0x2e,
+	0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x52, 0x65, 0x71, 0x1a, 0x14,
+	0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x52, 0x65, 0x73, 0x70,
+	0x4c, 0x69, 0x73, 0x74, 0x22, 0x00, 0x12, 0x48, 0x0a, 0x0e, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e,
+	0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x12, 0x19, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65,
+	0x2e, 0x53, 0x79, 0x6e, 0x63, 0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x4c,
+	0x69, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x53, 0x79, 0x6e, 0x63,
+	0x55, 0x6e, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x52, 0x65, 0x73, 0x70, 0x22, 0x00,
+	0x12, 0x41, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x42, 0x72, 0x61, 0x6e,
+	0x64, 0x42, 0x79, 0x49, 0x64, 0x73, 0x12, 0x12, 0x2e, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x2e, 0x50,
+	0x72, 0x69, 0x7a, 0x65, 0x49, 0x64, 0x73, 0x52, 0x65, 0x71, 0x1a, 0x15, 0x2e, 0x70, 0x72, 0x69,
+	0x7a, 0x65, 0x2e, 0x50, 0x72, 0x69, 0x7a, 0x65, 0x42, 0x72, 0x61, 0x6e, 0x64, 0x52, 0x65, 0x73,
+	0x70, 0x22, 0x00, 0x42, 0x0a, 0x5a, 0x08, 0x2e, 0x2f, 0x3b, 0x70, 0x72, 0x69, 0x7a, 0x65, 0x62,
+	0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -726,7 +889,7 @@ func file_prize_proto_rawDescGZIP() []byte {
 	return file_prize_proto_rawDescData
 }
 
-var file_prize_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_prize_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_prize_proto_goTypes = []interface{}{
 	(*PrizeReq)(nil),           // 0: prize.PrizeReq
 	(*PrizeResp)(nil),          // 1: prize.PrizeResp
@@ -734,19 +897,25 @@ var file_prize_proto_goTypes = []interface{}{
 	(*SyncUnionPrize)(nil),     // 3: prize.SyncUnionPrize
 	(*SyncUnionPrizeList)(nil), // 4: prize.SyncUnionPrizeList
 	(*SyncUnionPrizeResp)(nil), // 5: prize.SyncUnionPrizeResp
+	(*PrizeIdsReq)(nil),        // 6: prize.PrizeIdsReq
+	(*PrizeBrand)(nil),         // 7: prize.PrizeBrand
+	(*PrizeBrandResp)(nil),     // 8: prize.PrizeBrandResp
 }
 var file_prize_proto_depIdxs = []int32{
 	1, // 0: prize.PrizeRespList.list:type_name -> prize.PrizeResp
 	3, // 1: prize.SyncUnionPrizeList.list:type_name -> prize.SyncUnionPrize
-	0, // 2: prize.PrizeService.GetPrizeListById:input_type -> prize.PrizeReq
-	4, // 3: prize.PrizeService.SyncUnionPrize:input_type -> prize.SyncUnionPrizeList
-	2, // 4: prize.PrizeService.GetPrizeListById:output_type -> prize.PrizeRespList
-	5, // 5: prize.PrizeService.SyncUnionPrize:output_type -> prize.SyncUnionPrizeResp
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	7, // 2: prize.PrizeBrandResp.list:type_name -> prize.PrizeBrand
+	0, // 3: prize.PrizeService.GetPrizeListById:input_type -> prize.PrizeReq
+	4, // 4: prize.PrizeService.SyncUnionPrize:input_type -> prize.SyncUnionPrizeList
+	6, // 5: prize.PrizeService.GetPrizeBrandByIds:input_type -> prize.PrizeIdsReq
+	2, // 6: prize.PrizeService.GetPrizeListById:output_type -> prize.PrizeRespList
+	5, // 7: prize.PrizeService.SyncUnionPrize:output_type -> prize.SyncUnionPrizeResp
+	8, // 8: prize.PrizeService.GetPrizeBrandByIds:output_type -> prize.PrizeBrandResp
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_prize_proto_init() }
@@ -827,6 +996,42 @@ func file_prize_proto_init() {
 				return nil
 			}
 		}
+		file_prize_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*PrizeIdsReq); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_prize_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*PrizeBrand); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_prize_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*PrizeBrandResp); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -834,7 +1039,7 @@ func file_prize_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_prize_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -862,6 +1067,7 @@ const _ = grpc.SupportPackageIsVersion6
 type PrizeServiceClient interface {
 	GetPrizeListById(ctx context.Context, in *PrizeReq, opts ...grpc.CallOption) (*PrizeRespList, error)
 	SyncUnionPrize(ctx context.Context, in *SyncUnionPrizeList, opts ...grpc.CallOption) (*SyncUnionPrizeResp, error)
+	GetPrizeBrandByIds(ctx context.Context, in *PrizeIdsReq, opts ...grpc.CallOption) (*PrizeBrandResp, error)
 }
 
 type prizeServiceClient struct {
@@ -890,10 +1096,20 @@ func (c *prizeServiceClient) SyncUnionPrize(ctx context.Context, in *SyncUnionPr
 	return out, nil
 }
 
+func (c *prizeServiceClient) GetPrizeBrandByIds(ctx context.Context, in *PrizeIdsReq, opts ...grpc.CallOption) (*PrizeBrandResp, error) {
+	out := new(PrizeBrandResp)
+	err := c.cc.Invoke(ctx, "/prize.PrizeService/GetPrizeBrandByIds", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PrizeServiceServer is the server API for PrizeService service.
 type PrizeServiceServer interface {
 	GetPrizeListById(context.Context, *PrizeReq) (*PrizeRespList, error)
 	SyncUnionPrize(context.Context, *SyncUnionPrizeList) (*SyncUnionPrizeResp, error)
+	GetPrizeBrandByIds(context.Context, *PrizeIdsReq) (*PrizeBrandResp, error)
 }
 
 // UnimplementedPrizeServiceServer can be embedded to have forward compatible implementations.
@@ -905,6 +1121,9 @@ func (*UnimplementedPrizeServiceServer) GetPrizeListById(context.Context, *Prize
 }
 func (*UnimplementedPrizeServiceServer) SyncUnionPrize(context.Context, *SyncUnionPrizeList) (*SyncUnionPrizeResp, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SyncUnionPrize not implemented")
+}
+func (*UnimplementedPrizeServiceServer) GetPrizeBrandByIds(context.Context, *PrizeIdsReq) (*PrizeBrandResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPrizeBrandByIds not implemented")
 }
 
 func RegisterPrizeServiceServer(s *grpc.Server, srv PrizeServiceServer) {
@@ -947,6 +1166,24 @@ func _PrizeService_SyncUnionPrize_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PrizeService_GetPrizeBrandByIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrizeIdsReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PrizeServiceServer).GetPrizeBrandByIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/prize.PrizeService/GetPrizeBrandByIds",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PrizeServiceServer).GetPrizeBrandByIds(ctx, req.(*PrizeIdsReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _PrizeService_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "prize.PrizeService",
 	HandlerType: (*PrizeServiceServer)(nil),
@@ -958,6 +1195,10 @@ var _PrizeService_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SyncUnionPrize",
 			Handler:    _PrizeService_SyncUnionPrize_Handler,
+		},
+		{
+			MethodName: "GetPrizeBrandByIds",
+			Handler:    _PrizeService_GetPrizeBrandByIds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -68,7 +68,21 @@ message SyncUnionPrizeResp {
   bool Res = 1;
 }
 
+message PrizeIdsReq {
+  repeated uint64 Id = 1;
+}
+
+message PrizeBrand {
+  uint64 PrizeId = 1;
+  uint64 Brandid = 2;
+}
+
+message PrizeBrandResp {
+  repeated PrizeBrand list = 1;
+}
+
 service PrizeService {
   rpc GetPrizeListById(PrizeReq) returns(PrizeRespList){}
   rpc SyncUnionPrize(SyncUnionPrizeList) returns(SyncUnionPrizeResp){}
+  rpc GetPrizeBrandByIds(PrizeIdsReq) returns(PrizeBrandResp){}
 }
