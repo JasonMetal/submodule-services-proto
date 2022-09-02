@@ -1,0 +1,88 @@
+syntax = "proto3";
+package prize;
+
+option go_package = "./;prize";
+
+message PrizeReq {
+  uint64 Id = 1;
+}
+
+
+message PrizeResp {
+  uint64 Id = 1;
+  string Name = 2;
+  string Claim = 3;
+  string Image = 4;
+  uint32 Number = 5;
+  uint32 CashType = 6;
+  uint32 Type = 7;
+  uint32 CouponType = 8;
+  uint32 AllNumber = 9;
+}
+
+//返回奖品列表
+message PrizeRespList {
+    repeated PrizeResp list = 1;
+    uint32 page = 2;
+    uint32 total = 3;
+    uint32 last_page = 4;
+}
+
+// 同步异业奖品
+message SyncUnionPrize {
+  uint32 type = 1;
+  uint32 CouponType = 2;
+  string Name = 3;
+  string Img = 4;
+  string Claim = 5;
+  uint32 Level = 6;
+  uint32 Status = 7;
+  uint32 Number = 8;
+  string CashDesc = 9;
+  string CashMiniprogramAppid = 10;
+  string CashMiniprogramPath = 11;
+  string CashLink = 12;
+  uint32 CashType = 13;
+  string CashLocation = 14;
+  string CashAddress = 15;
+  uint32 CashStatus = 16;
+  string CashStart = 17;
+  string CashEnd = 18;
+  string CreateTime = 19;
+  string UpdateTime = 20;
+  string ServiceWechat = 21;
+  uint32 AllNumber = 22;
+  uint32 PrizeId = 23;
+  uint32 Strategy = 24;
+  uint32 UnionBrandId = 25;
+  uint32 UnionPrizeId = 26;
+  uint32 UnionId = 27;
+  uint32 BelongBrandId = 28;
+}
+
+message SyncUnionPrizeList {
+  repeated SyncUnionPrize list = 1;
+}
+
+message SyncUnionPrizeResp {
+  bool Res = 1;
+}
+
+message PrizeIdsReq {
+  repeated uint64 Id = 1;
+}
+
+message PrizeBrand {
+  uint64 PrizeId = 1;
+  uint64 Brandid = 2;
+}
+
+message PrizeBrandResp {
+  repeated PrizeBrand list = 1;
+}
+
+service PrizeService {
+  rpc GetPrizeListById(PrizeReq) returns(PrizeRespList){}
+  rpc SyncUnionPrize(SyncUnionPrizeList) returns(SyncUnionPrizeResp){}
+  rpc GetPrizeBrandByIds(PrizeIdsReq) returns(PrizeBrandResp){}
+}

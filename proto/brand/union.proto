@@ -1,0 +1,22 @@
+syntax = "proto3";
+package brand;
+
+option go_package = "./;brand";
+
+message CreateUnionReq {
+  repeated uint32 RoundIdArr = 1;
+  uint32 UnionId = 2;
+}
+
+message TerminateUnionReq {
+  uint32 UnionId = 1;
+}
+
+message UnionResp {
+  bool Id = 1;
+}
+
+service UnionService {
+  rpc CreateUnion(CreateUnionReq) returns(UnionResp){}
+  rpc TerminateUnion(TerminateUnionReq) returns(UnionResp){}
+}
