@@ -1,0 +1,18 @@
+syntax = "proto3";
+package brand;
+
+option go_package = "./;brand";
+
+message BrandIdReq {
+    uint32 BrandId = 1;
+}
+
+message GroupIdResp {
+    uint32 GroupId = 1;
+    string GroupStartDate = 2;
+    string GroupEndDate = 3;
+}
+
+service UserService {
+    rpc GetGroupInfoByBrandId (BrandIdReq) returns (GroupIdResp){};
+}
