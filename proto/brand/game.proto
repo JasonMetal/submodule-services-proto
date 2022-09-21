@@ -37,6 +37,7 @@ message TemplateListReq {
     uint32 Page = 3;
     uint32 Limit = 4;
     string Version = 5;
+    uint32 SendPrizeMethod = 6;
 }
 
 // 游戏模板列表返回信息
