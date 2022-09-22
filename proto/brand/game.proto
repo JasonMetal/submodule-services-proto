@@ -115,6 +115,15 @@ message GameResp {
     uint32 SendPrizeMethod = 1;
 }
 
+message CopyRoundReq {
+    uint32 FromRoundId = 1;
+    uint32 ToRoundId = 2;
+}
+
+message CopyRoundResp{
+    uint32 RoundId = 1;
+}
+
 service GameService {
     // 获取预览信息
     rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
@@ -136,4 +145,7 @@ service GameService {
 
     // 获取游戏模板信息派奖方式
     rpc GetThemeInfoById(GameReq) returns(GameResp) {}
+
+    // 复制活动数据写入另一方
+    rpc CopyRound(CopyRoundReq) returns(CopyRoundResp) {}
 }
