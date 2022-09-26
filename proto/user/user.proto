@@ -26,6 +26,7 @@ message UserInfo {
   string avatar = 5;
   uint32 status = 6;
   string token = 7;
+  string register_at = 8;
 }
 
 service UserService {
