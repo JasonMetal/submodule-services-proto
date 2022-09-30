@@ -124,6 +124,18 @@ message CopyRoundResp{
     uint32 RoundId = 1;
 }
 
+message RoundReq {
+    uint32 Id = 1;
+}
+
+message RoundTemplateResp {
+    uint32 SendPrizeMethod = 1;
+    string StartTime = 2;
+    string EndTime = 3;
+    string Remark = 4;
+    uint32 GameType = 5;
+}
+
 service GameService {
     // 获取预览信息
     rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
@@ -148,4 +160,7 @@ service GameService {
 
     // 复制活动数据写入另一方
     rpc CopyRound(CopyRoundReq) returns(CopyRoundResp) {}
+
+    // 获取活动模板信息
+    rpc GetRoundTemplateInfo(RoundReq) returns(RoundTemplateResp) {}
 }
