@@ -26,6 +26,16 @@ message UserInfo {
   string avatar = 5;
   uint32 status = 6;
   string token = 7;
+  string register_at = 8;
+}
+
+message TokenReq {
+   uint32 uid = 1;
+   string appid = 2;
+}
+
+message TokenInfo {
+   string token = 1;
 }
 
 service UserService {
@@ -35,4 +45,7 @@ service UserService {
 
     // 更新密码(通过token)
     rpc UpdatePasswordByToken(UpdatePasswordReq) returns(UserInfo){};
+
+    // 获取token
+    rpc GetToken(TokenReq) returns(TokenInfo){};
 }
