@@ -82,6 +82,7 @@ message CaseResp {
     string PlayDesc = 9;
     string SceneDesc = 10;
     string PreviewUrl = 11;
+    string OpenUrl = 12;
 }
 
 message CaseListResp {
