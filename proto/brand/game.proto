@@ -38,7 +38,7 @@ message TemplateListReq {
     uint32 Limit = 4;
     string Version = 5;
     uint32 SendPrizeMethod = 6;
-    bool IsNumberLimit = 7;
+    repeated string FilterGameMarketingName = 7;
 }
 
 // 游戏模板列表返回信息
@@ -68,6 +68,7 @@ message CaseListReq {
     string StartTime = 6;
     string EndTime = 7;
     uint32 IsUnion = 8;
+    repeated string FilterGameMarketingName = 9;
 }
 
 // 案例请求返回结果
