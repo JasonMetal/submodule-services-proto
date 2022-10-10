@@ -37,6 +37,8 @@ message TemplateListReq {
     uint32 Page = 3;
     uint32 Limit = 4;
     string Version = 5;
+    uint32 SendPrizeMethod = 6;
+    repeated string FilterGameMarketingName = 7;
 }
 
 // 游戏模板列表返回信息
@@ -66,6 +68,7 @@ message CaseListReq {
     string StartTime = 6;
     string EndTime = 7;
     uint32 IsUnion = 8;
+    repeated string FilterGameMarketingName = 9;
 }
 
 // 案例请求返回结果
@@ -81,6 +84,7 @@ message CaseResp {
     string PlayDesc = 9;
     string SceneDesc = 10;
     string PreviewUrl = 11;
+    string OpenUrl = 12;
 }
 
 message CaseListResp {
@@ -106,6 +110,35 @@ message RoundStatusListResp {
     repeated RoundStatusResp list = 1;
 }
 
+message GameReq {
+    uint32 Id = 1;
+}
+
+message GameResp {
+    uint32 SendPrizeMethod = 1;
+}
+
+message CopyRoundReq {
+    uint32 FromRoundId = 1;
+    uint32 ToRoundId = 2;
+}
+
+message CopyRoundResp{
+    uint32 RoundId = 1;
+}
+
+message RoundReq {
+    uint32 Id = 1;
+}
+
+message RoundTemplateResp {
+    uint32 SendPrizeMethod = 1;
+    string StartTime = 2;
+    string EndTime = 3;
+    string Remark = 4;
+    uint32 GameType = 5;
+}
+
 service GameService {
     // 获取预览信息
     rpc GetGamePreviewInfo(GamePreviewReq) returns (GamePreviewResp){};
@@ -124,4 +157,13 @@ service GameService {
 
     // 获取活动发布状态
     rpc GetRoundStatus(RoundStatusIdReq) returns(RoundStatusListResp) {}
+
+    // 获取游戏模板信息派奖方式
+    rpc GetThemeInfoById(GameReq) returns(GameResp) {}
+
+    // 复制活动数据写入另一方
+    rpc CopyRound(CopyRoundReq) returns(CopyRoundResp) {}
+
+    // 获取活动模板信息
+    rpc GetRoundTemplateInfo(RoundReq) returns(RoundTemplateResp) {}
 }
