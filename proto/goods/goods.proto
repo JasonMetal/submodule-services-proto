@@ -80,6 +80,16 @@ message GoodsCategoryRespList {
     repeated GoodsCategoryResp list = 1;
 }
 
+// 返回权限列表
+message RuleResp{
+    uint32 id = 1;
+    uint32 pid = 2;
+    string name = 3;
+}
+
+message RuleRespList {
+    repeated RuleResp list = 1;
+}
 
 service GoodsService {
     //按多个商品id获取商品列表
@@ -91,4 +101,7 @@ service GoodsService {
 
     // 获取虚拟产品子分类列表
     rpc GetGoodsCategoryListForVirtualProduct(EmptyReq) returns(GoodsCategoryRespList){};
+
+    // 获取权限列表
+    rpc GetRules (EmptyReq) returns (RuleRespList){};
 }
