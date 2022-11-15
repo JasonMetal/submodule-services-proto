@@ -15,7 +15,7 @@ message RuleRespList {
     repeated RuleResp list = 1;
 }
 
-service GoodsService {
+service RuleService {
     // 获取权限列表
     rpc GetRules (NoParamReq) returns (RuleRespList){};
 }
