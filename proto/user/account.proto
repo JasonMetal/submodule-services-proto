@@ -1,0 +1,32 @@
+syntax = "proto3";
+package services.user;
+
+// 注册用户请求(手机号)
+message RegisterMobileReq {
+  string mobile = 1;
+  string nickname = 2;
+}
+
+// 注册用户响应
+message RegisterResp {
+  uint32 id = 1;
+}
+
+// 校验手机号请求
+message CheckMobileReq{
+  string mobile = 1;
+}
+
+// 校验用户响应
+message CheckUserResp{
+  uint32 id = 1;
+}
+
+service UserAccountService {
+    // 注册用户
+    rpc RegisterByMobile(RegisterMobileReq) returns(RegisterResp){};
+
+    // 获取用户信息（通过手机号）
+    rpc GetUserByMobile(CheckMobileReq) returns(CheckUserResp){};
+}
+
