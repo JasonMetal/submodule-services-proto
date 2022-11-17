@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package services.company;
+
+option go_package = "./;services_user";
+
+message SaveCompanyReq {
+    uint32 UserId = 1;
+    string Name = 2;
+}
+
+message SaveCompanyResp {
+    uint32 CompanyId = 1;
+}
+
+message BindCompanyMemberReq{
+    uint32 UserId = 1;
+    uint32 CompanyId = 2;
+    uint32 Types = 3;
+}
+
+message BindCompanyMemberResp{
+    uint32 MemberId = 1;
+}
+
+message UnBindCompanyMemberReq{
+    uint32 UserId = 1;
+    uint32 CompanyId = 2;
+}
+
+message UnBindCompanyMemberResp{
+    bool Result = 1;
+}
+
+service CompanyService {
+    // 创建公司
+    rpc SaveCompany(SaveCompanyReq) returns(SaveCompanyResp){};
+
+    // 绑定公司成员
+    rpc BindCompanyMember(BindCompanyMemberReq) returns(BindCompanyMemberResp){};
+
+    // 解绑公司成员
+    rpc UnBindCompanyMember(UnBindCompanyMemberReq) returns(UnBindCompanyMemberResp){};
+}
