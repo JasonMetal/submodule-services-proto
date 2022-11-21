@@ -32,6 +32,17 @@ message UnBindCompanyMemberResp{
     bool Result = 1;
 }
 
+message CompanyMemberInfoReq{
+    uint32 UserId = 1;
+}
+
+message CompanyMemberInfoResp{
+    uint32 MemberId = 1;
+    uint32 CompanyId = 2;
+    string CompanyName = 3;
+    bool ModifyStatus = 4;
+}
+
 service CompanyService {
     // 创建公司
     rpc SaveCompany(SaveCompanyReq) returns(SaveCompanyResp){};
@@ -41,4 +52,7 @@ service CompanyService {
 
     // 解绑公司成员
     rpc UnBindCompanyMember(UnBindCompanyMemberReq) returns(UnBindCompanyMemberResp){};
+
+    // 公司成员信息
+    rpc CompanyMemberInfo(CompanyMemberInfoReq) returns(CompanyMemberInfoResp){};
 }
