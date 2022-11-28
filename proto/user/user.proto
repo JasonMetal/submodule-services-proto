@@ -33,6 +33,7 @@ message UserInfo {
   string token = 7;
   string register_at = 8;
   string email = 9;
+  uint32 companyId = 10;
 }
 
 message TokenReq {
