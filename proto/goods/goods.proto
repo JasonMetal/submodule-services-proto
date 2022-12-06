@@ -42,10 +42,16 @@ message GoodsResp {
   repeated Specs SpecsValue = 11;
   uint32 Specs = 12;
   uint32 Status = 13;
+  string TemplateId = 14;
 }
 
 message Specs {
     repeated string name = 1;
+}
+
+message timesInfoMessage {
+    uint32 times = 1;
+    string title = 2;
 }
 
 message GoodsSku {
@@ -59,6 +65,8 @@ message GoodsSku {
     string ExternalSkuCode = 8;
     repeated string Attr = 9;
     uint32 Status =10;
+    timesInfoMessage TimesInfo = 11;
+    uint32 UseWay = 12;
 }
 
 //返回商品列表
