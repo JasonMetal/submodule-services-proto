@@ -88,6 +88,85 @@ message GoodsCategoryRespList {
     repeated GoodsCategoryResp list = 1;
 }
 
+// 互动-功能
+message MutualFunctionReq {
+    uint32 Page = 1;
+    uint32 Limit = 2;
+    uint32 Status = 3;
+}
+
+// 获取商品通过goodsId
+message GoodsIdsReq {
+    repeated uint32 goodsIds = 1;
+}
+
+message NodeMessage  {
+	uint32 id = 1;
+	string name = 2;
+}
+
+message SaasGoodsReq {
+}
+
+message SaasGoodsSkuOneResp {
+    uint32 id = 1;
+    uint32 sku_id = 2;
+    string sku_code = 3;
+    string sku_image = 4;
+    float sale_price = 5;
+    float market_price = 6;
+    float cost_price = 7;
+    int32 stock = 8;
+    string external_sku_code = 9;
+    uint32 status = 10;
+    uint32 valid_time = 11;
+    uint32 times = 12;
+    repeated NodeMessage specs = 13;
+    string tags = 14;
+    string note = 15;
+    uint32 use_way = 16;
+}
+
+message SaasGoodsOneResp {
+    uint32 id = 1;
+    string name = 2;
+    repeated string image = 3;
+    string spu_code = 4;
+    uint32 supplier = 5;
+    uint32 top_category = 6;
+    uint32 sub_category = 7;
+    uint32 goods_type = 8;
+    uint32 specs = 9;
+    uint32 sort = 10;
+    uint32 subaccount_num = 11;
+    float subaccount_price = 12;
+    float discount = 13;
+    string note = 14;
+    uint32 max_joinnum = 15;
+    string rule_id = 16;
+    string content = 17;
+    repeated NodeMessage specs_group = 18;
+
+    string desc = 20;
+    string tags = 21;
+    string scene = 22;
+    string template_id = 23;
+    repeated SaasGoodsSkuOneResp SkuList = 24;
+    uint32 sku_id = 25;
+    string sku_image = 26;
+    string sku_code = 27;
+    float sale_price = 28;
+    float market_price = 29;
+    float cost_price = 30;
+    int32 stock = 31;
+    uint32 status = 32;
+    uint32 valid_time = 33;
+    string external_sku_code = 34;
+}
+
+message SaasGoodsListResp{
+  repeated SaasGoodsOneResp list = 1;
+}
 
 service GoodsService {
     //按多个商品id获取商品列表
@@ -99,4 +178,13 @@ service GoodsService {
 
     // 获取虚拟产品子分类列表
     rpc GetGoodsCategoryListForVirtualProduct(EmptyReq) returns(GoodsCategoryRespList){};
+
+    // 获取商品列表（互动-功能）
+    rpc GetMutualFunctionGoods(MutualFunctionReq) returns(GoodsRespList){};
+
+    // 获取商品列表（saas）
+    rpc GetSaasGoods(SaasGoodsReq) returns(SaasGoodsListResp){};
+
+    // 获取商品列表（通过goods_id）
+    rpc GetGoodsByGoodsIds(GoodsIdsReq) returns(GoodsRespList){};
 }

@@ -747,6 +747,673 @@ func (m *GoodsCategoryRespList) GetList() []*GoodsCategoryResp {
 	return nil
 }
 
+// 互动-功能
+type MutualFunctionReq struct {
+	Page                 uint32   `protobuf:"varint,1,opt,name=Page,proto3" json:"Page,omitempty"`
+	Limit                uint32   `protobuf:"varint,2,opt,name=Limit,proto3" json:"Limit,omitempty"`
+	Status               uint32   `protobuf:"varint,3,opt,name=Status,proto3" json:"Status,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *MutualFunctionReq) Reset()         { *m = MutualFunctionReq{} }
+func (m *MutualFunctionReq) String() string { return proto.CompactTextString(m) }
+func (*MutualFunctionReq) ProtoMessage()    {}
+func (*MutualFunctionReq) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{11}
+}
+
+func (m *MutualFunctionReq) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_MutualFunctionReq.Unmarshal(m, b)
+}
+func (m *MutualFunctionReq) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_MutualFunctionReq.Marshal(b, m, deterministic)
+}
+func (m *MutualFunctionReq) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_MutualFunctionReq.Merge(m, src)
+}
+func (m *MutualFunctionReq) XXX_Size() int {
+	return xxx_messageInfo_MutualFunctionReq.Size(m)
+}
+func (m *MutualFunctionReq) XXX_DiscardUnknown() {
+	xxx_messageInfo_MutualFunctionReq.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_MutualFunctionReq proto.InternalMessageInfo
+
+func (m *MutualFunctionReq) GetPage() uint32 {
+	if m != nil {
+		return m.Page
+	}
+	return 0
+}
+
+func (m *MutualFunctionReq) GetLimit() uint32 {
+	if m != nil {
+		return m.Limit
+	}
+	return 0
+}
+
+func (m *MutualFunctionReq) GetStatus() uint32 {
+	if m != nil {
+		return m.Status
+	}
+	return 0
+}
+
+// 获取商品通过goodsId
+type GoodsIdsReq struct {
+	GoodsIds             []uint32 `protobuf:"varint,1,rep,packed,name=goodsIds,proto3" json:"goodsIds,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *GoodsIdsReq) Reset()         { *m = GoodsIdsReq{} }
+func (m *GoodsIdsReq) String() string { return proto.CompactTextString(m) }
+func (*GoodsIdsReq) ProtoMessage()    {}
+func (*GoodsIdsReq) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{12}
+}
+
+func (m *GoodsIdsReq) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_GoodsIdsReq.Unmarshal(m, b)
+}
+func (m *GoodsIdsReq) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_GoodsIdsReq.Marshal(b, m, deterministic)
+}
+func (m *GoodsIdsReq) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_GoodsIdsReq.Merge(m, src)
+}
+func (m *GoodsIdsReq) XXX_Size() int {
+	return xxx_messageInfo_GoodsIdsReq.Size(m)
+}
+func (m *GoodsIdsReq) XXX_DiscardUnknown() {
+	xxx_messageInfo_GoodsIdsReq.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_GoodsIdsReq proto.InternalMessageInfo
+
+func (m *GoodsIdsReq) GetGoodsIds() []uint32 {
+	if m != nil {
+		return m.GoodsIds
+	}
+	return nil
+}
+
+type NodeMessage struct {
+	Id                   uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                 string   `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *NodeMessage) Reset()         { *m = NodeMessage{} }
+func (m *NodeMessage) String() string { return proto.CompactTextString(m) }
+func (*NodeMessage) ProtoMessage()    {}
+func (*NodeMessage) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{13}
+}
+
+func (m *NodeMessage) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_NodeMessage.Unmarshal(m, b)
+}
+func (m *NodeMessage) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_NodeMessage.Marshal(b, m, deterministic)
+}
+func (m *NodeMessage) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_NodeMessage.Merge(m, src)
+}
+func (m *NodeMessage) XXX_Size() int {
+	return xxx_messageInfo_NodeMessage.Size(m)
+}
+func (m *NodeMessage) XXX_DiscardUnknown() {
+	xxx_messageInfo_NodeMessage.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_NodeMessage proto.InternalMessageInfo
+
+func (m *NodeMessage) GetId() uint32 {
+	if m != nil {
+		return m.Id
+	}
+	return 0
+}
+
+func (m *NodeMessage) GetName() string {
+	if m != nil {
+		return m.Name
+	}
+	return ""
+}
+
+type SaasGoodsReq struct {
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *SaasGoodsReq) Reset()         { *m = SaasGoodsReq{} }
+func (m *SaasGoodsReq) String() string { return proto.CompactTextString(m) }
+func (*SaasGoodsReq) ProtoMessage()    {}
+func (*SaasGoodsReq) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{14}
+}
+
+func (m *SaasGoodsReq) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_SaasGoodsReq.Unmarshal(m, b)
+}
+func (m *SaasGoodsReq) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_SaasGoodsReq.Marshal(b, m, deterministic)
+}
+func (m *SaasGoodsReq) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_SaasGoodsReq.Merge(m, src)
+}
+func (m *SaasGoodsReq) XXX_Size() int {
+	return xxx_messageInfo_SaasGoodsReq.Size(m)
+}
+func (m *SaasGoodsReq) XXX_DiscardUnknown() {
+	xxx_messageInfo_SaasGoodsReq.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_SaasGoodsReq proto.InternalMessageInfo
+
+type SaasGoodsSkuOneResp struct {
+	Id                   uint32         `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	SkuId                uint32         `protobuf:"varint,2,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	SkuCode              string         `protobuf:"bytes,3,opt,name=sku_code,json=skuCode,proto3" json:"sku_code,omitempty"`
+	SkuImage             string         `protobuf:"bytes,4,opt,name=sku_image,json=skuImage,proto3" json:"sku_image,omitempty"`
+	SalePrice            float32        `protobuf:"fixed32,5,opt,name=sale_price,json=salePrice,proto3" json:"sale_price,omitempty"`
+	MarketPrice          float32        `protobuf:"fixed32,6,opt,name=market_price,json=marketPrice,proto3" json:"market_price,omitempty"`
+	CostPrice            float32        `protobuf:"fixed32,7,opt,name=cost_price,json=costPrice,proto3" json:"cost_price,omitempty"`
+	Stock                int32          `protobuf:"varint,8,opt,name=stock,proto3" json:"stock,omitempty"`
+	ExternalSkuCode      string         `protobuf:"bytes,9,opt,name=external_sku_code,json=externalSkuCode,proto3" json:"external_sku_code,omitempty"`
+	Status               uint32         `protobuf:"varint,10,opt,name=status,proto3" json:"status,omitempty"`
+	ValidTime            uint32         `protobuf:"varint,11,opt,name=valid_time,json=validTime,proto3" json:"valid_time,omitempty"`
+	Times                uint32         `protobuf:"varint,12,opt,name=times,proto3" json:"times,omitempty"`
+	Specs                []*NodeMessage `protobuf:"bytes,13,rep,name=specs,proto3" json:"specs,omitempty"`
+	Tags                 string         `protobuf:"bytes,14,opt,name=tags,proto3" json:"tags,omitempty"`
+	Note                 string         `protobuf:"bytes,15,opt,name=note,proto3" json:"note,omitempty"`
+	UseWay               uint32         `protobuf:"varint,16,opt,name=use_way,json=useWay,proto3" json:"use_way,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}       `json:"-"`
+	XXX_unrecognized     []byte         `json:"-"`
+	XXX_sizecache        int32          `json:"-"`
+}
+
+func (m *SaasGoodsSkuOneResp) Reset()         { *m = SaasGoodsSkuOneResp{} }
+func (m *SaasGoodsSkuOneResp) String() string { return proto.CompactTextString(m) }
+func (*SaasGoodsSkuOneResp) ProtoMessage()    {}
+func (*SaasGoodsSkuOneResp) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{15}
+}
+
+func (m *SaasGoodsSkuOneResp) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_SaasGoodsSkuOneResp.Unmarshal(m, b)
+}
+func (m *SaasGoodsSkuOneResp) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_SaasGoodsSkuOneResp.Marshal(b, m, deterministic)
+}
+func (m *SaasGoodsSkuOneResp) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_SaasGoodsSkuOneResp.Merge(m, src)
+}
+func (m *SaasGoodsSkuOneResp) XXX_Size() int {
+	return xxx_messageInfo_SaasGoodsSkuOneResp.Size(m)
+}
+func (m *SaasGoodsSkuOneResp) XXX_DiscardUnknown() {
+	xxx_messageInfo_SaasGoodsSkuOneResp.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_SaasGoodsSkuOneResp proto.InternalMessageInfo
+
+func (m *SaasGoodsSkuOneResp) GetId() uint32 {
+	if m != nil {
+		return m.Id
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetSkuId() uint32 {
+	if m != nil {
+		return m.SkuId
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetSkuCode() string {
+	if m != nil {
+		return m.SkuCode
+	}
+	return ""
+}
+
+func (m *SaasGoodsSkuOneResp) GetSkuImage() string {
+	if m != nil {
+		return m.SkuImage
+	}
+	return ""
+}
+
+func (m *SaasGoodsSkuOneResp) GetSalePrice() float32 {
+	if m != nil {
+		return m.SalePrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetMarketPrice() float32 {
+	if m != nil {
+		return m.MarketPrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetCostPrice() float32 {
+	if m != nil {
+		return m.CostPrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetStock() int32 {
+	if m != nil {
+		return m.Stock
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetExternalSkuCode() string {
+	if m != nil {
+		return m.ExternalSkuCode
+	}
+	return ""
+}
+
+func (m *SaasGoodsSkuOneResp) GetStatus() uint32 {
+	if m != nil {
+		return m.Status
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetValidTime() uint32 {
+	if m != nil {
+		return m.ValidTime
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetTimes() uint32 {
+	if m != nil {
+		return m.Times
+	}
+	return 0
+}
+
+func (m *SaasGoodsSkuOneResp) GetSpecs() []*NodeMessage {
+	if m != nil {
+		return m.Specs
+	}
+	return nil
+}
+
+func (m *SaasGoodsSkuOneResp) GetTags() string {
+	if m != nil {
+		return m.Tags
+	}
+	return ""
+}
+
+func (m *SaasGoodsSkuOneResp) GetNote() string {
+	if m != nil {
+		return m.Note
+	}
+	return ""
+}
+
+func (m *SaasGoodsSkuOneResp) GetUseWay() uint32 {
+	if m != nil {
+		return m.UseWay
+	}
+	return 0
+}
+
+type SaasGoodsOneResp struct {
+	Id                   uint32                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                 string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Image                []string               `protobuf:"bytes,3,rep,name=image,proto3" json:"image,omitempty"`
+	SpuCode              string                 `protobuf:"bytes,4,opt,name=spu_code,json=spuCode,proto3" json:"spu_code,omitempty"`
+	Supplier             uint32                 `protobuf:"varint,5,opt,name=supplier,proto3" json:"supplier,omitempty"`
+	TopCategory          uint32                 `protobuf:"varint,6,opt,name=top_category,json=topCategory,proto3" json:"top_category,omitempty"`
+	SubCategory          uint32                 `protobuf:"varint,7,opt,name=sub_category,json=subCategory,proto3" json:"sub_category,omitempty"`
+	GoodsType            uint32                 `protobuf:"varint,8,opt,name=goods_type,json=goodsType,proto3" json:"goods_type,omitempty"`
+	Specs                uint32                 `protobuf:"varint,9,opt,name=specs,proto3" json:"specs,omitempty"`
+	Sort                 uint32                 `protobuf:"varint,10,opt,name=sort,proto3" json:"sort,omitempty"`
+	SubaccountNum        uint32                 `protobuf:"varint,11,opt,name=subaccount_num,json=subaccountNum,proto3" json:"subaccount_num,omitempty"`
+	SubaccountPrice      float32                `protobuf:"fixed32,12,opt,name=subaccount_price,json=subaccountPrice,proto3" json:"subaccount_price,omitempty"`
+	Discount             float32                `protobuf:"fixed32,13,opt,name=discount,proto3" json:"discount,omitempty"`
+	Note                 string                 `protobuf:"bytes,14,opt,name=note,proto3" json:"note,omitempty"`
+	MaxJoinnum           uint32                 `protobuf:"varint,15,opt,name=max_joinnum,json=maxJoinnum,proto3" json:"max_joinnum,omitempty"`
+	RuleId               string                 `protobuf:"bytes,16,opt,name=rule_id,json=ruleId,proto3" json:"rule_id,omitempty"`
+	Content              string                 `protobuf:"bytes,17,opt,name=content,proto3" json:"content,omitempty"`
+	SpecsGroup           []*NodeMessage         `protobuf:"bytes,18,rep,name=specs_group,json=specsGroup,proto3" json:"specs_group,omitempty"`
+	Desc                 string                 `protobuf:"bytes,20,opt,name=desc,proto3" json:"desc,omitempty"`
+	Tags                 string                 `protobuf:"bytes,21,opt,name=tags,proto3" json:"tags,omitempty"`
+	Scene                string                 `protobuf:"bytes,22,opt,name=scene,proto3" json:"scene,omitempty"`
+	TemplateId           string                 `protobuf:"bytes,23,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"`
+	SkuList              []*SaasGoodsSkuOneResp `protobuf:"bytes,24,rep,name=SkuList,proto3" json:"SkuList,omitempty"`
+	SkuId                uint32                 `protobuf:"varint,25,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	SkuImage             string                 `protobuf:"bytes,26,opt,name=sku_image,json=skuImage,proto3" json:"sku_image,omitempty"`
+	SkuCode              string                 `protobuf:"bytes,27,opt,name=sku_code,json=skuCode,proto3" json:"sku_code,omitempty"`
+	SalePrice            float32                `protobuf:"fixed32,28,opt,name=sale_price,json=salePrice,proto3" json:"sale_price,omitempty"`
+	MarketPrice          float32                `protobuf:"fixed32,29,opt,name=market_price,json=marketPrice,proto3" json:"market_price,omitempty"`
+	CostPrice            float32                `protobuf:"fixed32,30,opt,name=cost_price,json=costPrice,proto3" json:"cost_price,omitempty"`
+	Stock                int32                  `protobuf:"varint,31,opt,name=stock,proto3" json:"stock,omitempty"`
+	Status               uint32                 `protobuf:"varint,32,opt,name=status,proto3" json:"status,omitempty"`
+	ValidTime            uint32                 `protobuf:"varint,33,opt,name=valid_time,json=validTime,proto3" json:"valid_time,omitempty"`
+	ExternalSkuCode      string                 `protobuf:"bytes,34,opt,name=external_sku_code,json=externalSkuCode,proto3" json:"external_sku_code,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}               `json:"-"`
+	XXX_unrecognized     []byte                 `json:"-"`
+	XXX_sizecache        int32                  `json:"-"`
+}
+
+func (m *SaasGoodsOneResp) Reset()         { *m = SaasGoodsOneResp{} }
+func (m *SaasGoodsOneResp) String() string { return proto.CompactTextString(m) }
+func (*SaasGoodsOneResp) ProtoMessage()    {}
+func (*SaasGoodsOneResp) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{16}
+}
+
+func (m *SaasGoodsOneResp) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_SaasGoodsOneResp.Unmarshal(m, b)
+}
+func (m *SaasGoodsOneResp) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_SaasGoodsOneResp.Marshal(b, m, deterministic)
+}
+func (m *SaasGoodsOneResp) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_SaasGoodsOneResp.Merge(m, src)
+}
+func (m *SaasGoodsOneResp) XXX_Size() int {
+	return xxx_messageInfo_SaasGoodsOneResp.Size(m)
+}
+func (m *SaasGoodsOneResp) XXX_DiscardUnknown() {
+	xxx_messageInfo_SaasGoodsOneResp.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_SaasGoodsOneResp proto.InternalMessageInfo
+
+func (m *SaasGoodsOneResp) GetId() uint32 {
+	if m != nil {
+		return m.Id
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetName() string {
+	if m != nil {
+		return m.Name
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetImage() []string {
+	if m != nil {
+		return m.Image
+	}
+	return nil
+}
+
+func (m *SaasGoodsOneResp) GetSpuCode() string {
+	if m != nil {
+		return m.SpuCode
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetSupplier() uint32 {
+	if m != nil {
+		return m.Supplier
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetTopCategory() uint32 {
+	if m != nil {
+		return m.TopCategory
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSubCategory() uint32 {
+	if m != nil {
+		return m.SubCategory
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetGoodsType() uint32 {
+	if m != nil {
+		return m.GoodsType
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSpecs() uint32 {
+	if m != nil {
+		return m.Specs
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSort() uint32 {
+	if m != nil {
+		return m.Sort
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSubaccountNum() uint32 {
+	if m != nil {
+		return m.SubaccountNum
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSubaccountPrice() float32 {
+	if m != nil {
+		return m.SubaccountPrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetDiscount() float32 {
+	if m != nil {
+		return m.Discount
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetNote() string {
+	if m != nil {
+		return m.Note
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetMaxJoinnum() uint32 {
+	if m != nil {
+		return m.MaxJoinnum
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetRuleId() string {
+	if m != nil {
+		return m.RuleId
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetContent() string {
+	if m != nil {
+		return m.Content
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetSpecsGroup() []*NodeMessage {
+	if m != nil {
+		return m.SpecsGroup
+	}
+	return nil
+}
+
+func (m *SaasGoodsOneResp) GetDesc() string {
+	if m != nil {
+		return m.Desc
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetTags() string {
+	if m != nil {
+		return m.Tags
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetScene() string {
+	if m != nil {
+		return m.Scene
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetTemplateId() string {
+	if m != nil {
+		return m.TemplateId
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetSkuList() []*SaasGoodsSkuOneResp {
+	if m != nil {
+		return m.SkuList
+	}
+	return nil
+}
+
+func (m *SaasGoodsOneResp) GetSkuId() uint32 {
+	if m != nil {
+		return m.SkuId
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetSkuImage() string {
+	if m != nil {
+		return m.SkuImage
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetSkuCode() string {
+	if m != nil {
+		return m.SkuCode
+	}
+	return ""
+}
+
+func (m *SaasGoodsOneResp) GetSalePrice() float32 {
+	if m != nil {
+		return m.SalePrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetMarketPrice() float32 {
+	if m != nil {
+		return m.MarketPrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetCostPrice() float32 {
+	if m != nil {
+		return m.CostPrice
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetStock() int32 {
+	if m != nil {
+		return m.Stock
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetStatus() uint32 {
+	if m != nil {
+		return m.Status
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetValidTime() uint32 {
+	if m != nil {
+		return m.ValidTime
+	}
+	return 0
+}
+
+func (m *SaasGoodsOneResp) GetExternalSkuCode() string {
+	if m != nil {
+		return m.ExternalSkuCode
+	}
+	return ""
+}
+
+type SaasGoodsListResp struct {
+	List                 []*SaasGoodsOneResp `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}            `json:"-"`
+	XXX_unrecognized     []byte              `json:"-"`
+	XXX_sizecache        int32               `json:"-"`
+}
+
+func (m *SaasGoodsListResp) Reset()         { *m = SaasGoodsListResp{} }
+func (m *SaasGoodsListResp) String() string { return proto.CompactTextString(m) }
+func (*SaasGoodsListResp) ProtoMessage()    {}
+func (*SaasGoodsListResp) Descriptor() ([]byte, []int) {
+	return fileDescriptor_a30593c5487368b0, []int{17}
+}
+
+func (m *SaasGoodsListResp) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_SaasGoodsListResp.Unmarshal(m, b)
+}
+func (m *SaasGoodsListResp) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_SaasGoodsListResp.Marshal(b, m, deterministic)
+}
+func (m *SaasGoodsListResp) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_SaasGoodsListResp.Merge(m, src)
+}
+func (m *SaasGoodsListResp) XXX_Size() int {
+	return xxx_messageInfo_SaasGoodsListResp.Size(m)
+}
+func (m *SaasGoodsListResp) XXX_DiscardUnknown() {
+	xxx_messageInfo_SaasGoodsListResp.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_SaasGoodsListResp proto.InternalMessageInfo
+
+func (m *SaasGoodsListResp) GetList() []*SaasGoodsOneResp {
+	if m != nil {
+		return m.List
+	}
+	return nil
+}
+
 func init() {
 	proto.RegisterType((*EmptyReq)(nil), "goods.EmptyReq")
 	proto.RegisterType((*GoodsReq)(nil), "goods.GoodsReq")
@@ -759,57 +1426,105 @@ func init() {
 	proto.RegisterType((*GoodsRespList)(nil), "goods.GoodsRespList")
 	proto.RegisterType((*GoodsCategoryResp)(nil), "goods.GoodsCategoryResp")
 	proto.RegisterType((*GoodsCategoryRespList)(nil), "goods.GoodsCategoryRespList")
+	proto.RegisterType((*MutualFunctionReq)(nil), "goods.MutualFunctionReq")
+	proto.RegisterType((*GoodsIdsReq)(nil), "goods.GoodsIdsReq")
+	proto.RegisterType((*NodeMessage)(nil), "goods.NodeMessage")
+	proto.RegisterType((*SaasGoodsReq)(nil), "goods.SaasGoodsReq")
+	proto.RegisterType((*SaasGoodsSkuOneResp)(nil), "goods.SaasGoodsSkuOneResp")
+	proto.RegisterType((*SaasGoodsOneResp)(nil), "goods.SaasGoodsOneResp")
+	proto.RegisterType((*SaasGoodsListResp)(nil), "goods.SaasGoodsListResp")
 }
 
 func init() { proto.RegisterFile("goods.proto", fileDescriptor_a30593c5487368b0) }
 
 var fileDescriptor_a30593c5487368b0 = []byte{
-	// 711 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x55, 0x51, 0x6b, 0x13, 0x41,
-	0x10, 0x36, 0x97, 0x26, 0xbd, 0x9b, 0x6b, 0xda, 0xba, 0x54, 0x5d, 0xda, 0x22, 0xf1, 0x50, 0xc8,
-	0x43, 0xa9, 0x10, 0x11, 0x14, 0x41, 0xb0, 0xb5, 0x96, 0x80, 0x85, 0x72, 0x17, 0xab, 0xf4, 0xa5,
-	0x6c, 0x73, 0x6b, 0x38, 0x72, 0xe9, 0x5e, 0x6f, 0xf7, 0xc4, 0x80, 0x7f, 0xc6, 0x5f, 0xe8, 0x9b,
-	0xcf, 0xb2, 0xb3, 0x7b, 0xb9, 0x4b, 0x34, 0x20, 0xe8, 0xdb, 0x7e, 0xdf, 0xcc, 0xce, 0xce, 0xcc,
-	0x37, 0x73, 0x07, 0xfe, 0x58, 0x88, 0x58, 0x1e, 0x66, 0xb9, 0x50, 0x82, 0xb4, 0x10, 0x04, 0x00,
-	0xee, 0xc9, 0x34, 0x53, 0xb3, 0x90, 0xdf, 0x06, 0x6f, 0xc1, 0x3d, 0xd5, 0x64, 0xc8, 0x6f, 0xc9,
-	0x26, 0x38, 0x49, 0x4c, 0x1b, 0xdd, 0x46, 0xcf, 0x0b, 0x9d, 0x24, 0x26, 0x04, 0xd6, 0x32, 0x36,
-	0xe6, 0xd4, 0xe9, 0x36, 0x7a, 0x9d, 0x10, 0xcf, 0x64, 0x07, 0x5a, 0x69, 0x32, 0x4d, 0x14, 0x6d,
-	0x22, 0x69, 0x40, 0x70, 0x09, 0xed, 0x68, 0x52, 0xfc, 0x53, 0x0c, 0x72, 0x1f, 0xda, 0x52, 0x31,
-	0x55, 0x48, 0xba, 0x86, 0xb4, 0x45, 0xc1, 0x15, 0xf8, 0xc7, 0x4c, 0xf1, 0xb1, 0xc8, 0x67, 0x8b,
-	0x0f, 0x74, 0xfe, 0xd3, 0x03, 0x3f, 0x1d, 0xf0, 0x6c, 0x0f, 0x64, 0xf6, 0xa7, 0xf8, 0x37, 0x6c,
-	0x6a, 0xe2, 0x7b, 0x21, 0x9e, 0x75, 0xfc, 0x64, 0xaa, 0x1f, 0x6d, 0x22, 0x69, 0x00, 0xa1, 0xb0,
-	0x1e, 0x65, 0xc5, 0xb1, 0x88, 0x39, 0x3e, 0xe0, 0x85, 0x25, 0x24, 0x5d, 0xf0, 0x87, 0x22, 0x2b,
-	0xab, 0xa0, 0x6d, 0x0c, 0x5e, 0xa7, 0xb4, 0x47, 0x54, 0x5c, 0xcf, 0x3d, 0xd6, 0x8d, 0x47, 0x8d,
-	0x22, 0xfb, 0x36, 0xc9, 0xe1, 0x2c, 0xe3, 0xd4, 0x45, 0x7b, 0x45, 0x90, 0x47, 0xd0, 0x8c, 0x26,
-	0x05, 0xf5, 0xba, 0xcd, 0x9e, 0xdf, 0xdf, 0x3a, 0x34, 0xa2, 0xa3, 0x59, 0xeb, 0xa2, 0x6d, 0x3a,
-	0xe9, 0xd3, 0x5c, 0x14, 0x19, 0x85, 0x6e, 0x53, 0x27, 0x8d, 0x80, 0x1c, 0x00, 0x44, 0x19, 0x1f,
-	0xc9, 0x0b, 0x96, 0x16, 0x9c, 0xfa, 0x78, 0x7f, 0xc3, 0xde, 0x47, 0x43, 0x58, 0xb3, 0xeb, 0x18,
-	0x88, 0xe8, 0x86, 0x69, 0x2c, 0x02, 0xdd, 0xd8, 0xc8, 0x34, 0xb6, 0x63, 0x1a, 0x6b, 0x10, 0x79,
-	0x08, 0x30, 0xe4, 0xd3, 0x2c, 0x65, 0x8a, 0x0f, 0x62, 0xba, 0x89, 0x3d, 0xa9, 0x31, 0xc1, 0x9e,
-	0x8d, 0x36, 0xef, 0x71, 0x03, 0x33, 0xc3, 0x73, 0xf0, 0x1a, 0xb6, 0x55, 0x32, 0xe5, 0x72, 0x70,
-	0xf3, 0x59, 0x9c, 0x71, 0x29, 0xad, 0xae, 0xc8, 0x59, 0x79, 0x0c, 0x30, 0xac, 0x4a, 0x4b, 0x89,
-	0x0c, 0x08, 0x7e, 0x38, 0x76, 0xb2, 0x6d, 0xed, 0xd1, 0xa4, 0x18, 0x94, 0xba, 0x1a, 0x80, 0x82,
-	0x4d, 0x8c, 0x60, 0x8e, 0x15, 0xcc, 0x40, 0xb2, 0x0b, 0xae, 0x76, 0xa9, 0x69, 0x3c, 0xc7, 0x5a,
-	0x88, 0x88, 0xa5, 0xfc, 0x3c, 0x4f, 0x46, 0x46, 0x68, 0x27, 0xac, 0x08, 0x2d, 0xe4, 0x19, 0xcb,
-	0x27, 0x5c, 0x19, 0x7b, 0x0b, 0xed, 0x75, 0x4a, 0xdf, 0x3f, 0x16, 0xd2, 0xda, 0xdb, 0xe6, 0xfe,
-	0x9c, 0xc0, 0x4c, 0x95, 0x18, 0x4d, 0x70, 0x04, 0x5a, 0xa1, 0x01, 0xa4, 0x07, 0x5b, 0x27, 0x5f,
-	0x15, 0xcf, 0x6f, 0x58, 0x5a, 0x66, 0xec, 0x62, 0x5a, 0xcb, 0xb4, 0x6e, 0xe5, 0x1b, 0xa5, 0x72,
-	0x9c, 0x04, 0x2f, 0xc4, 0x73, 0x4d, 0x1f, 0x58, 0xd0, 0xe7, 0x39, 0x78, 0xc3, 0xb2, 0xc5, 0xd4,
-	0xef, 0x36, 0x7a, 0x7e, 0xff, 0x81, 0x95, 0x7e, 0xb9, 0xf5, 0x61, 0xe5, 0xa9, 0xc3, 0x7d, 0x90,
-	0xfc, 0x23, 0x9b, 0xd9, 0x29, 0xb0, 0x28, 0xf8, 0x06, 0x9d, 0xf9, 0x1a, 0xbd, 0x4f, 0xa4, 0x22,
-	0x8f, 0x61, 0x2d, 0x4d, 0xa4, 0x42, 0x59, 0xfd, 0xfe, 0x76, 0x7d, 0x2a, 0xb5, 0x4f, 0x88, 0xd6,
-	0x55, 0x0b, 0xac, 0x84, 0x62, 0x69, 0xb9, 0xc0, 0x08, 0xc8, 0x1e, 0x78, 0x29, 0x93, 0xea, 0x0a,
-	0xdd, 0xcd, 0x0e, 0xbb, 0x9a, 0x38, 0x67, 0x63, 0x1e, 0x9c, 0xc1, 0x5d, 0x8c, 0x5c, 0x7d, 0x2b,
-	0xfe, 0x7e, 0x99, 0xcd, 0xf8, 0x34, 0xeb, 0xe3, 0x73, 0x02, 0xf7, 0x7e, 0x0b, 0x87, 0x45, 0x1d,
-	0x2c, 0x14, 0x45, 0xeb, 0x45, 0xd5, 0x7d, 0x4d, 0x71, 0xfd, 0xef, 0x0e, 0x6c, 0x98, 0x29, 0xe4,
-	0xf9, 0x17, 0xad, 0xef, 0x0b, 0xe8, 0x9c, 0x72, 0x85, 0xd4, 0xd1, 0x6c, 0x10, 0x4b, 0xb2, 0xb5,
-	0xd8, 0x96, 0xdb, 0xdd, 0x9d, 0xe5, 0x3e, 0xe9, 0x67, 0x83, 0x3b, 0xe4, 0x08, 0x76, 0xaa, 0x9b,
-	0xe5, 0x53, 0x83, 0x98, 0x10, 0xeb, 0x5f, 0xfb, 0x48, 0xae, 0x8c, 0xf1, 0x12, 0xb6, 0xab, 0x18,
-	0xb8, 0x04, 0x92, 0x74, 0xca, 0x6d, 0xc7, 0x0f, 0xf8, 0xca, 0xab, 0x9f, 0xe0, 0x49, 0x79, 0xb5,
-	0x7c, 0x49, 0x5b, 0xde, 0x89, 0xfc, 0x22, 0xc9, 0x55, 0xc1, 0xd2, 0xf3, 0x5c, 0xc4, 0xc5, 0x48,
-	0xcd, 0x0b, 0x2a, 0x7f, 0x31, 0xbb, 0xfb, 0xab, 0x7a, 0x64, 0x22, 0x1f, 0xc1, 0xa5, 0x7b, 0xf8,
-	0xf4, 0x15, 0xfa, 0x5c, 0xb7, 0xf1, 0x47, 0xf5, 0xec, 0x57, 0x00, 0x00, 0x00, 0xff, 0xff, 0x61,
-	0x6a, 0x7e, 0xa6, 0xb7, 0x06, 0x00, 0x00,
+	// 1365 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x57, 0x51, 0x6f, 0xd4, 0x46,
+	0x10, 0x26, 0x77, 0xc9, 0xe5, 0x3c, 0xbe, 0x4b, 0x2e, 0x4b, 0x20, 0xe6, 0x42, 0xe0, 0x62, 0x15,
+	0x29, 0xb4, 0x88, 0xaa, 0xa1, 0x95, 0x5a, 0x55, 0x6a, 0x29, 0x14, 0xa2, 0x20, 0x42, 0x91, 0x2f,
+	0xd0, 0x8a, 0x97, 0x93, 0x63, 0x6f, 0x4f, 0xee, 0xd9, 0x5e, 0xe3, 0x5d, 0x53, 0x22, 0xf5, 0x3f,
+	0xf6, 0x07, 0xf4, 0x47, 0xb4, 0x4f, 0x7d, 0xae, 0x76, 0x76, 0xd7, 0xde, 0x3b, 0x72, 0x05, 0xa9,
+	0x7d, 0xdb, 0x99, 0x9d, 0x9d, 0x9d, 0x9d, 0x6f, 0xe6, 0x1b, 0x1b, 0xdc, 0x29, 0x63, 0x31, 0xbf,
+	0x5b, 0x94, 0x4c, 0x30, 0xb2, 0x86, 0x82, 0x0f, 0xd0, 0x7d, 0x94, 0x15, 0xe2, 0x3c, 0xa0, 0xaf,
+	0xfd, 0xef, 0xa1, 0x7b, 0x24, 0x95, 0x01, 0x7d, 0x4d, 0x36, 0xa0, 0x95, 0xc4, 0xde, 0xca, 0x68,
+	0xe5, 0xc0, 0x09, 0x5a, 0x49, 0x4c, 0x08, 0xac, 0x16, 0xe1, 0x94, 0x7a, 0xad, 0xd1, 0xca, 0x41,
+	0x3f, 0xc0, 0x35, 0xd9, 0x86, 0xb5, 0x34, 0xc9, 0x12, 0xe1, 0xb5, 0x51, 0xa9, 0x04, 0xff, 0x15,
+	0x74, 0xc6, 0xb3, 0xea, 0x3f, 0xf9, 0x20, 0x57, 0xa1, 0xc3, 0x45, 0x28, 0x2a, 0xee, 0xad, 0xa2,
+	0x5a, 0x4b, 0xfe, 0x04, 0xdc, 0x87, 0xa1, 0xa0, 0x53, 0x56, 0x9e, 0xcf, 0x5f, 0xd0, 0xff, 0x9f,
+	0x2e, 0xf8, 0xbb, 0x05, 0x8e, 0xce, 0x01, 0x2f, 0x2e, 0xf2, 0x9f, 0x87, 0x99, 0xf2, 0xef, 0x04,
+	0xb8, 0x96, 0xfe, 0x93, 0x4c, 0x5e, 0xda, 0x46, 0xa5, 0x12, 0x88, 0x07, 0xeb, 0xe3, 0xa2, 0x7a,
+	0xc8, 0x62, 0x8a, 0x17, 0x38, 0x81, 0x11, 0xc9, 0x08, 0xdc, 0x53, 0x56, 0x98, 0x57, 0x78, 0x1d,
+	0x74, 0x6e, 0xab, 0xa4, 0xc5, 0xb8, 0x3a, 0xab, 0x2d, 0xd6, 0x95, 0x85, 0xa5, 0x22, 0xd7, 0x75,
+	0x90, 0xa7, 0xe7, 0x05, 0xf5, 0xba, 0xb8, 0xdf, 0x28, 0xc8, 0x3e, 0xb4, 0xc7, 0xb3, 0xca, 0x73,
+	0x46, 0xed, 0x03, 0xf7, 0x70, 0xf3, 0xae, 0x02, 0x1d, 0xb7, 0x25, 0x2e, 0x72, 0x4f, 0x06, 0x7d,
+	0x54, 0xb2, 0xaa, 0xf0, 0x60, 0xd4, 0x96, 0x41, 0xa3, 0x40, 0xee, 0x00, 0x8c, 0x0b, 0x1a, 0xf1,
+	0x97, 0x61, 0x5a, 0x51, 0xcf, 0xc5, 0xf3, 0x3d, 0x7d, 0x1e, 0x37, 0x02, 0x6b, 0x5f, 0xfa, 0x40,
+	0xc9, 0xeb, 0xa9, 0xc4, 0xa2, 0x20, 0x13, 0x3b, 0x56, 0x89, 0xed, 0xab, 0xc4, 0x2a, 0x89, 0xdc,
+	0x00, 0x38, 0xa5, 0x59, 0x91, 0x86, 0x82, 0x1e, 0xc7, 0xde, 0x06, 0xe6, 0xc4, 0xd2, 0xf8, 0xbb,
+	0xda, 0x5b, 0x9d, 0xe3, 0x15, 0x8c, 0x0c, 0xd7, 0xfe, 0x37, 0x30, 0x10, 0x49, 0x46, 0xf9, 0x71,
+	0xfe, 0x33, 0x3b, 0xa1, 0x9c, 0x6b, 0x5c, 0x51, 0xa7, 0xe1, 0x51, 0x82, 0xd2, 0x8a, 0xd4, 0x40,
+	0xa4, 0x04, 0xff, 0xcf, 0x96, 0xae, 0x6c, 0xfd, 0xf6, 0xf1, 0xac, 0x3a, 0x36, 0xb8, 0x2a, 0x01,
+	0x01, 0x9b, 0x29, 0xc0, 0x5a, 0x1a, 0x30, 0x25, 0x92, 0x21, 0x74, 0xa5, 0x89, 0x85, 0x71, 0x2d,
+	0x4b, 0x20, 0xc6, 0x61, 0x4a, 0x9f, 0x97, 0x49, 0xa4, 0x80, 0x6e, 0x05, 0x8d, 0x42, 0x02, 0x79,
+	0x12, 0x96, 0x33, 0x2a, 0xd4, 0xfe, 0x1a, 0xee, 0xdb, 0x2a, 0x79, 0xfe, 0x21, 0xe3, 0x7a, 0xbf,
+	0xa3, 0xce, 0xd7, 0x0a, 0x8c, 0x54, 0xb0, 0x68, 0x86, 0x25, 0xb0, 0x16, 0x28, 0x81, 0x1c, 0xc0,
+	0xe6, 0xa3, 0xb7, 0x82, 0x96, 0x79, 0x98, 0x9a, 0x88, 0xbb, 0x18, 0xd6, 0xa2, 0x5a, 0xa6, 0xf2,
+	0x3b, 0x21, 0x4a, 0xac, 0x04, 0x27, 0xc0, 0xb5, 0x85, 0x0f, 0xcc, 0xe1, 0xf3, 0x05, 0x38, 0xa7,
+	0x26, 0xc5, 0x9e, 0x3b, 0x5a, 0x39, 0x70, 0x0f, 0x77, 0x34, 0xf4, 0x8b, 0xa9, 0x0f, 0x1a, 0x4b,
+	0xe9, 0xee, 0x05, 0xa7, 0x3f, 0x86, 0xe7, 0xba, 0x0a, 0xb4, 0xe4, 0xff, 0x06, 0xfd, 0xba, 0x8d,
+	0x9e, 0x26, 0x5c, 0x90, 0x8f, 0x60, 0x35, 0x4d, 0xb8, 0x40, 0x58, 0xdd, 0xc3, 0x81, 0x5d, 0x95,
+	0xd2, 0x26, 0xc0, 0xdd, 0x65, 0x0d, 0x2c, 0x98, 0x08, 0x53, 0xd3, 0xc0, 0x28, 0x90, 0x5d, 0x70,
+	0xd2, 0x90, 0x8b, 0x09, 0x9a, 0xab, 0x1e, 0xee, 0x4a, 0xc5, 0xf3, 0x70, 0x4a, 0xfd, 0x13, 0xd8,
+	0x42, 0xcf, 0x0d, 0x57, 0x7c, 0x78, 0x33, 0xab, 0xf2, 0x69, 0xdb, 0xe5, 0xf3, 0x08, 0xae, 0xbc,
+	0xe3, 0x0e, 0x1f, 0x75, 0x67, 0xee, 0x51, 0x9e, 0xfd, 0x28, 0xdb, 0x56, 0x3d, 0xce, 0x7f, 0x01,
+	0x5b, 0x27, 0x95, 0xa8, 0xc2, 0xf4, 0x71, 0x95, 0x47, 0x22, 0x61, 0xb9, 0xa4, 0x30, 0x02, 0xab,
+	0x32, 0x64, 0x1d, 0x17, 0xae, 0x65, 0x14, 0x4f, 0x91, 0xb2, 0x54, 0x1a, 0x94, 0x60, 0x21, 0xd7,
+	0xb6, 0x91, 0xf3, 0x6f, 0x83, 0x8b, 0x37, 0x1e, 0x2b, 0xe2, 0x1e, 0x42, 0x77, 0xaa, 0x45, 0x8c,
+	0xab, 0x1f, 0xd4, 0xb2, 0xff, 0x19, 0xb8, 0xcf, 0x58, 0x4c, 0x4d, 0x0b, 0x7d, 0x40, 0x46, 0xfc,
+	0x0d, 0xe8, 0x8d, 0xc3, 0x90, 0x9b, 0xb9, 0xe0, 0xff, 0xde, 0x86, 0xcb, 0xb5, 0x62, 0x3c, 0xab,
+	0x7e, 0xc8, 0xe9, 0x85, 0xd9, 0xbd, 0x02, 0x1d, 0x3e, 0xab, 0x26, 0x49, 0x6c, 0x1e, 0xc1, 0xb1,
+	0xcd, 0xae, 0x41, 0x57, 0xaa, 0x23, 0x59, 0xb5, 0x2a, 0xc7, 0xeb, 0x5c, 0x57, 0xeb, 0x2e, 0x38,
+	0x78, 0x22, 0x33, 0x88, 0x3a, 0x81, 0xb4, 0x55, 0x8d, 0xb6, 0x07, 0xc0, 0xc3, 0x94, 0x4e, 0x0a,
+	0xab, 0x93, 0x1c, 0x5e, 0x77, 0xda, 0x3e, 0xf4, 0x32, 0x6c, 0x2b, 0x6d, 0xa0, 0x5a, 0xc9, 0xcd,
+	0xac, 0x56, 0xdb, 0x03, 0x88, 0x18, 0x37, 0x06, 0xeb, 0xca, 0x43, 0x64, 0xf7, 0x1a, 0xc7, 0x5e,
+	0xeb, 0xaa, 0x5e, 0x43, 0x81, 0x7c, 0x0c, 0x5b, 0x54, 0x37, 0xd5, 0xa4, 0x8e, 0xdb, 0x51, 0xdd,
+	0x46, 0x17, 0xba, 0xad, 0x19, 0x29, 0x60, 0x8f, 0x14, 0x79, 0xf1, 0x9b, 0x30, 0x4d, 0xe2, 0x89,
+	0xec, 0x23, 0x6c, 0xad, 0x7e, 0xe0, 0xa0, 0x46, 0xb6, 0x51, 0xc3, 0x63, 0x3d, 0x9b, 0xc7, 0x0e,
+	0x60, 0x8d, 0x23, 0xb9, 0xf6, 0xb1, 0xb4, 0x88, 0x2e, 0x2d, 0x0b, 0xbd, 0x40, 0x19, 0x48, 0xd0,
+	0x44, 0x38, 0xe5, 0x9a, 0x52, 0x71, 0x8d, 0x40, 0x32, 0x41, 0xbd, 0x4d, 0x0d, 0x24, 0x13, 0x94,
+	0xec, 0xc0, 0x7a, 0xc5, 0xe9, 0xe4, 0xd7, 0xf0, 0xdc, 0x1b, 0xa8, 0xf8, 0x2a, 0xd5, 0xaa, 0x7f,
+	0xac, 0xc3, 0xa0, 0x46, 0x74, 0x19, 0x9c, 0xef, 0x99, 0x7c, 0xed, 0x66, 0xf2, 0x49, 0x84, 0x0b,
+	0x9d, 0x29, 0x3d, 0xfa, 0x78, 0x51, 0x33, 0x29, 0xaf, 0x8a, 0x22, 0x4d, 0x68, 0x89, 0x10, 0xf6,
+	0x83, 0x5a, 0x96, 0x08, 0x0a, 0x56, 0x4c, 0xa2, 0x85, 0xb9, 0x28, 0xac, 0xb9, 0xb8, 0x0f, 0x3d,
+	0x5e, 0x9d, 0x35, 0x26, 0x7a, 0x30, 0x72, 0x6b, 0x30, 0xee, 0x01, 0x60, 0xa2, 0x26, 0xc2, 0x9a,
+	0x8c, 0xd3, 0x7a, 0x32, 0x6e, 0x9b, 0xac, 0x3a, 0xba, 0x26, 0x4d, 0x06, 0x39, 0x2b, 0x85, 0x86,
+	0x0d, 0xd7, 0xe4, 0x16, 0x6c, 0xf0, 0xea, 0x2c, 0x8c, 0x22, 0x56, 0xe5, 0x62, 0x92, 0x57, 0x99,
+	0x06, 0xae, 0xdf, 0x68, 0x9f, 0x55, 0x19, 0xb9, 0x0d, 0x03, 0xcb, 0x4c, 0x95, 0x56, 0x0f, 0x4b,
+	0x6b, 0xb3, 0xd1, 0xab, 0x02, 0x1b, 0x42, 0x37, 0x4e, 0x38, 0x2a, 0x70, 0x34, 0xb6, 0x82, 0x5a,
+	0xae, 0xf1, 0xda, 0xb0, 0xf0, 0xba, 0x09, 0x6e, 0x16, 0xbe, 0x9d, 0xfc, 0xc2, 0x92, 0x5c, 0x5e,
+	0xbf, 0x89, 0xd7, 0x43, 0x16, 0xbe, 0x7d, 0xa2, 0x34, 0x12, 0xd0, 0xb2, 0x4a, 0xa9, 0x6c, 0xb1,
+	0x01, 0x9e, 0xeb, 0x48, 0x51, 0x8d, 0xb2, 0x88, 0xe5, 0x82, 0xe6, 0xc2, 0xdb, 0x52, 0x00, 0x68,
+	0x91, 0xdc, 0x03, 0x17, 0x9f, 0x3c, 0x99, 0xe2, 0xf0, 0x27, 0x4b, 0x6b, 0x0b, 0xd0, 0x4c, 0x7d,
+	0x15, 0x10, 0x58, 0x8d, 0x29, 0x8f, 0xbc, 0x6d, 0x15, 0x9c, 0x5c, 0xd7, 0x45, 0x77, 0xc5, 0x2a,
+	0x3a, 0x99, 0xdc, 0x88, 0xe6, 0xd4, 0xbb, 0xaa, 0xb8, 0x13, 0x05, 0xf9, 0x0c, 0xa1, 0xa7, 0xbc,
+	0x8c, 0x74, 0x47, 0x0d, 0x7e, 0x51, 0x0f, 0x7e, 0xf2, 0x39, 0x0e, 0x5e, 0x49, 0xa7, 0x9e, 0x87,
+	0xf1, 0x0c, 0xcd, 0x17, 0xc7, 0xbb, 0x2c, 0x13, 0x18, 0x53, 0x8b, 0x5e, 0xae, 0xd9, 0xf4, 0x32,
+	0xc7, 0x21, 0xc3, 0x05, 0x0e, 0xb1, 0xb9, 0x67, 0x77, 0x9e, 0x7b, 0xe6, 0xe9, 0xe5, 0xfa, 0xfb,
+	0xe8, 0x65, 0xef, 0x7d, 0xf4, 0x72, 0x63, 0x29, 0xbd, 0xdc, 0xb4, 0xe9, 0xa5, 0xa1, 0x8c, 0xd1,
+	0xbf, 0x50, 0xc6, 0xfe, 0x22, 0x65, 0x5c, 0xc8, 0x4a, 0xfe, 0x85, 0xac, 0xe4, 0xdf, 0x87, 0xad,
+	0x3a, 0x91, 0x32, 0x73, 0xd8, 0xdd, 0x9f, 0xcc, 0xcd, 0xad, 0x9d, 0xc5, 0x84, 0x9b, 0x6c, 0xa3,
+	0xd1, 0xe1, 0x5f, 0x6d, 0xe8, 0x29, 0x1c, 0x68, 0xf9, 0x46, 0xbe, 0xe5, 0x4b, 0xe8, 0x1f, 0x51,
+	0x81, 0xaa, 0x07, 0xe7, 0xc7, 0x31, 0x27, 0x9b, 0xf3, 0xd3, 0xfc, 0xf5, 0x70, 0x7b, 0x71, 0xbc,
+	0xcb, 0x9b, 0xfd, 0x4b, 0xe4, 0x01, 0x6c, 0x37, 0x27, 0x4d, 0xd3, 0x1e, 0xc7, 0xc4, 0x94, 0xa0,
+	0xf5, 0x6d, 0xbf, 0xd4, 0xc7, 0x57, 0x30, 0x68, 0x7c, 0xe0, 0xb7, 0x1b, 0x27, 0x7d, 0xf3, 0x02,
+	0xfc, 0xef, 0x58, 0x7a, 0xf4, 0x27, 0xb8, 0x65, 0x8e, 0x9a, 0x9b, 0xe4, 0xce, 0x63, 0x56, 0xbe,
+	0x4c, 0x4a, 0x39, 0x98, 0x9f, 0x97, 0x2c, 0xae, 0x22, 0x51, 0x3f, 0xc8, 0xfc, 0x19, 0x0d, 0xaf,
+	0x2f, 0x1b, 0xed, 0xda, 0xf3, 0x13, 0xb8, 0x7a, 0x44, 0xc5, 0xfc, 0x74, 0x47, 0x5b, 0x62, 0x3e,
+	0x0a, 0xde, 0x99, 0xfc, 0x4b, 0xa3, 0xfc, 0x16, 0x7a, 0x47, 0x54, 0xd4, 0x60, 0x90, 0xcb, 0x8b,
+	0xf0, 0xc8, 0xc3, 0xde, 0xa2, 0xd2, 0x60, 0xeb, 0x5f, 0x22, 0xf7, 0x81, 0x34, 0x19, 0x32, 0x9f,
+	0x06, 0x75, 0x8e, 0xad, 0x6f, 0x85, 0x65, 0x21, 0x3c, 0x80, 0x57, 0xdd, 0xbb, 0x9f, 0x7e, 0x8d,
+	0x7b, 0x67, 0x1d, 0xfc, 0x5d, 0xbc, 0xf7, 0x4f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xfe, 0x23, 0x9a,
+	0x7f, 0x3d, 0x0e, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -832,6 +1547,12 @@ type GoodsServiceClient interface {
 	GetGoodsBySkuIds(ctx context.Context, in *SkuReq, opts ...grpc.CallOption) (*GoodsRespList, error)
 	// 获取虚拟产品子分类列表
 	GetGoodsCategoryListForVirtualProduct(ctx context.Context, in *EmptyReq, opts ...grpc.CallOption) (*GoodsCategoryRespList, error)
+	// 获取商品列表（互动-功能）
+	GetMutualFunctionGoods(ctx context.Context, in *MutualFunctionReq, opts ...grpc.CallOption) (*GoodsRespList, error)
+	// 获取商品列表（saas）
+	GetSaasGoods(ctx context.Context, in *SaasGoodsReq, opts ...grpc.CallOption) (*SaasGoodsListResp, error)
+	// 获取商品列表（通过goods_id）
+	GetGoodsByGoodsIds(ctx context.Context, in *GoodsIdsReq, opts ...grpc.CallOption) (*GoodsRespList, error)
 }
 
 type goodsServiceClient struct {
@@ -878,6 +1599,33 @@ func (c *goodsServiceClient) GetGoodsCategoryListForVirtualProduct(ctx context.C
 	return out, nil
 }
 
+func (c *goodsServiceClient) GetMutualFunctionGoods(ctx context.Context, in *MutualFunctionReq, opts ...grpc.CallOption) (*GoodsRespList, error) {
+	out := new(GoodsRespList)
+	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetMutualFunctionGoods", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goodsServiceClient) GetSaasGoods(ctx context.Context, in *SaasGoodsReq, opts ...grpc.CallOption) (*SaasGoodsListResp, error) {
+	out := new(SaasGoodsListResp)
+	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetSaasGoods", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goodsServiceClient) GetGoodsByGoodsIds(ctx context.Context, in *GoodsIdsReq, opts ...grpc.CallOption) (*GoodsRespList, error) {
+	out := new(GoodsRespList)
+	err := c.cc.Invoke(ctx, "/goods.GoodsService/GetGoodsByGoodsIds", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GoodsServiceServer is the server API for GoodsService service.
 type GoodsServiceServer interface {
 	//按多个商品id获取商品列表
@@ -888,6 +1636,12 @@ type GoodsServiceServer interface {
 	GetGoodsBySkuIds(context.Context, *SkuReq) (*GoodsRespList, error)
 	// 获取虚拟产品子分类列表
 	GetGoodsCategoryListForVirtualProduct(context.Context, *EmptyReq) (*GoodsCategoryRespList, error)
+	// 获取商品列表（互动-功能）
+	GetMutualFunctionGoods(context.Context, *MutualFunctionReq) (*GoodsRespList, error)
+	// 获取商品列表（saas）
+	GetSaasGoods(context.Context, *SaasGoodsReq) (*SaasGoodsListResp, error)
+	// 获取商品列表（通过goods_id）
+	GetGoodsByGoodsIds(context.Context, *GoodsIdsReq) (*GoodsRespList, error)
 }
 
 // UnimplementedGoodsServiceServer can be embedded to have forward compatible implementations.
@@ -905,6 +1659,15 @@ func (*UnimplementedGoodsServiceServer) GetGoodsBySkuIds(ctx context.Context, re
 }
 func (*UnimplementedGoodsServiceServer) GetGoodsCategoryListForVirtualProduct(ctx context.Context, req *EmptyReq) (*GoodsCategoryRespList, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGoodsCategoryListForVirtualProduct not implemented")
+}
+func (*UnimplementedGoodsServiceServer) GetMutualFunctionGoods(ctx context.Context, req *MutualFunctionReq) (*GoodsRespList, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMutualFunctionGoods not implemented")
+}
+func (*UnimplementedGoodsServiceServer) GetSaasGoods(ctx context.Context, req *SaasGoodsReq) (*SaasGoodsListResp, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSaasGoods not implemented")
+}
+func (*UnimplementedGoodsServiceServer) GetGoodsByGoodsIds(ctx context.Context, req *GoodsIdsReq) (*GoodsRespList, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGoodsByGoodsIds not implemented")
 }
 
 func RegisterGoodsServiceServer(s *grpc.Server, srv GoodsServiceServer) {
@@ -983,6 +1746,60 @@ func _GoodsService_GetGoodsCategoryListForVirtualProduct_Handler(srv interface{}
 	return interceptor(ctx, in, info, handler)
 }
 
+func _GoodsService_GetMutualFunctionGoods_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MutualFunctionReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoodsServiceServer).GetMutualFunctionGoods(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/goods.GoodsService/GetMutualFunctionGoods",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoodsServiceServer).GetMutualFunctionGoods(ctx, req.(*MutualFunctionReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GoodsService_GetSaasGoods_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaasGoodsReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoodsServiceServer).GetSaasGoods(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/goods.GoodsService/GetSaasGoods",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoodsServiceServer).GetSaasGoods(ctx, req.(*SaasGoodsReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GoodsService_GetGoodsByGoodsIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GoodsIdsReq)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoodsServiceServer).GetGoodsByGoodsIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/goods.GoodsService/GetGoodsByGoodsIds",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoodsServiceServer).GetGoodsByGoodsIds(ctx, req.(*GoodsIdsReq))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _GoodsService_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "goods.GoodsService",
 	HandlerType: (*GoodsServiceServer)(nil),
@@ -1002,6 +1819,18 @@ var _GoodsService_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetGoodsCategoryListForVirtualProduct",
 			Handler:    _GoodsService_GetGoodsCategoryListForVirtualProduct_Handler,
+		},
+		{
+			MethodName: "GetMutualFunctionGoods",
+			Handler:    _GoodsService_GetMutualFunctionGoods_Handler,
+		},
+		{
+			MethodName: "GetSaasGoods",
+			Handler:    _GoodsService_GetSaasGoods_Handler,
+		},
+		{
+			MethodName: "GetGoodsByGoodsIds",
+			Handler:    _GoodsService_GetGoodsByGoodsIds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
