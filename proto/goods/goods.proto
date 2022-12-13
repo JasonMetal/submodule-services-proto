@@ -54,6 +54,11 @@ message timesInfoMessage {
     string title = 2;
 }
 
+message ValidTimeUnit {
+    string title = 1;
+    uint32 day = 2;
+}
+
 message GoodsSku {
     uint32 SkuId = 1;
     string SkuCode = 2;
@@ -67,6 +72,7 @@ message GoodsSku {
     uint32 Status =10;
     timesInfoMessage TimesInfo = 11;
     uint32 UseWay = 12;
+    ValidTimeUnit unit = 13;
 }
 
 //返回商品列表
