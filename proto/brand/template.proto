@@ -1,0 +1,35 @@
+syntax = "proto3";
+package brand;
+
+option go_package = "./;brand";
+
+// 获取模板信息
+message TplReq {
+    uint32 Id = 1;
+    string name = 2;
+}
+
+// 模板信息返回
+message TplResp {
+    uint32 Id = 1;
+    uint32 StockStatus = 2;
+}
+
+// 模板出库请求
+message OutStockReq {
+    uint32 Id = 1;
+}
+
+// 模板出库返回
+message OutStockResp {
+    uint32 Id = 1;
+}
+
+service TemplateService {
+    // 获取模板信息
+    rpc GetTemplateInfo(TplReq) returns (TplResp){};
+
+    // 模板出库
+    rpc TemplateOutStock(OutStockReq) returns(OutStockResp) {}
+}
+
