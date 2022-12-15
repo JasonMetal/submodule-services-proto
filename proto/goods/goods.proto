@@ -101,6 +101,17 @@ message MutualFunctionReq {
     uint32 Status = 3;
 }
 
+message MutualTemplateReq {
+    uint32 Page = 1;
+    uint32 Limit = 2;
+    uint32 Status = 3;
+    repeated string TemplateIds = 4;
+    repeated uint32 GoodsIds = 5;
+    string Keyword = 6;
+    repeated string KeywordTemplateIds = 7;
+    uint32 OrderType = 8;
+}
+
 // 获取商品通过goodsId
 message GoodsIdsReq {
     repeated uint32 goodsIds = 1;
@@ -187,6 +198,9 @@ service GoodsService {
 
     // 获取商品列表（互动-功能）
     rpc GetMutualFunctionGoods(MutualFunctionReq) returns(GoodsRespList){};
+
+    // 获取商品列表（互动-模板）
+    rpc GetMutualTemplateGoods(MutualTemplateReq) returns(GoodsRespList){};
 
     // 获取商品列表（saas）
     rpc GetSaasGoods(SaasGoodsReq) returns(SaasGoodsListResp){};
