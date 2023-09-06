@@ -16,14 +16,11 @@ package services.user[user项目]
 package services.XXX[XXX项目]
 
 ```
+
 # 由proto文件生成go代码
+
 ```shell
-<<<<<<< HEAD
-cd services-proto/proto;
-protoc --proto_path=./  --go_out=plugins=grpc:../pb-go/user/ user/user.proto 
-```
-=======
 cd services-proto/proto/user;
 protoc --proto_path=./  --go_out=plugins=grpc:../../pb-go/user/ user.proto 
 ```
->>>>>>> services-proto-100
+
