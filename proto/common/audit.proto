@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package services.common;
+
+option go_package = "./;services_common";
+
+message TextAuditReq {
+  string content = 1;
+  string Source = 2;
+}
+
+message TextAuditResp{
+  uint32 AuditRes = 1;
+}
+
+service AuditService {
+  rpc TextAudit(TextAuditReq) returns(TextAuditResp){};
+}

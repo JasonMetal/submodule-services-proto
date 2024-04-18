@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package services.userRole;
+
+option go_package = "./;services_user";
+
+message SetUserRoleReq {
+    uint32 CompanyId = 1;
+    uint32 SystemId = 2;
+    uint32 UserId = 3;
+    uint32 RoleId = 4;
+    
+}
+
+service UserRoleService {
+    // 设置用户角色
+    rpc SetUserRole(SetUserRoleReq) returns(google.protobuf.Empty){};
+}

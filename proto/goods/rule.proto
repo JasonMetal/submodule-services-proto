@@ -1,0 +1,21 @@
+syntax = "proto3";
+package goods;
+
+option go_package = "./;goods";
+
+message NoParamReq{}
+// 返回权限列表
+message RuleResp{
+    uint32 id = 1;
+    uint32 pid = 2;
+    string name = 3;
+}
+
+message RuleRespList {
+    repeated RuleResp list = 1;
+}
+
+service RuleService {
+    // 获取权限列表
+    rpc GetRules (NoParamReq) returns (RuleRespList){};
+}

@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package services.user;
+
+// 获取用户标签请求
+message userTagReq {
+  uint32 user_id = 1;
+}
+
+// 用户标签信息
+message userTagData {
+    uint32 id = 1;
+    string name = 2;
+}
+
+// 用户标签请求
+message userTagResp{
+  repeated userTagData list = 1;
+}
+
+// 更新用户标签请求
+message UpdateUserTagReq {
+  uint32 user_id = 1;
+  repeated uint32 tag_ids = 2;
+}
+
+// 更新用户标签响应
+message UpdateUserTagResp {
+
+}
+
+service UserProfileService {
+    // 获取用户标签
+    rpc GetUserTag(userTagReq) returns(userTagResp){};
+
+    // 更新用户标签
+    rpc UpdateUserTag(UpdateUserTagReq) returns(UpdateUserTagResp){};
+}

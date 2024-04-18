@@ -1,9 +1,14 @@
 syntax = "proto3";
 package services.user;
+
+option go_package = "./;services_user";
+
 message UserReq {
   uint32 id = 1;
   string code = 2;
   string appid = 3;
+  string token = 4;
+  string source = 5;
 }
 
 message UpdatePasswordReq {
@@ -27,20 +32,35 @@ message UserInfo {
   uint32 status = 6;
   string token = 7;
   string register_at = 8;
+  string email = 9;
+  uint32 companyId = 10;
 }
 
 message TokenReq {
    uint32 uid = 1;
    string appid = 2;
+   string source = 3;
 }
 
 message TokenInfo {
    string token = 1;
 }
 
+message CheckTokenReq {
+  string token = 1;
+}
+
+message CheckTokenResp {
+  uint32 id = 1;
+}
+
 service UserService {
     rpc GetUserByUid(UserReq) returns(UserInfo){};
     rpc GetUserByCode(UserReq) returns(UserInfo){};
+
+    // 获取用户信息 (通过token)
+    rpc GetUserByToken(UserReq) returns(UserInfo){};
+
     rpc GetUserByBrandToken(BrandTokenReq) returns(UserInfo){};
 
     // 更新密码(通过token)
@@ -48,4 +68,7 @@ service UserService {
 
     // 获取token
     rpc GetToken(TokenReq) returns(TokenInfo){};
+
+    // 校验token
+    rpc CheckToken(CheckTokenReq) returns(CheckTokenResp){};
 }

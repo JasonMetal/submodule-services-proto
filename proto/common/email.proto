@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package services.common;
+
+// 邮箱发送
+message EmailSendReq {
+    string ToEmails = 1;
+    string Subject = 2;
+    string Body = 3;
+}
+
+message EmailSendResp{
+
+}
+
+service EmailService {
+// 发送
+rpc Send(EmailSendReq) returns(EmailSendResp){};
+}
